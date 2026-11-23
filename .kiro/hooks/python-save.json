@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Python Save",
+      "trigger": "PostFileSave",
+      "action": {
+        "type": "command",
+        "command": "pytest -q"
+      },
+      "description": "Automatically runs pytest (including Hypothesis property-based tests) whenever a Python file is saved.",
+      "matcher": "\\.py$",
+      "enabled": true
+    }
+  ]
+}
