@@ -12,6 +12,56 @@
         "chatSessionId": "sess_30306e8c-398a-43e5-b67b-54221a642d15",
         "timestamp": 1795878487787
       }
+    ],
+    "2.1 Implement `analyzer.py` — reference collector and unused function detector": [
+      {
+        "executionId": "754c22eb-3e43-462d-b66e-22de486999b0",
+        "chatSessionId": "sess_11e3f412-c174-45fc-aadb-6d3f0465f48f",
+        "timestamp": 1795879607292
+      },
+      {
+        "executionId": "754c22eb-3e43-462d-b66e-22de486999b0",
+        "chatSessionId": "sess_11e3f412-c174-45fc-aadb-6d3f0465f48f",
+        "timestamp": 1795879645924
+      }
+    ],
+    "2.2 Implement `analyzer.py` — unused import detector and unreachable statement detector": [
+      {
+        "executionId": "754c22eb-3e43-462d-b66e-22de486999b0",
+        "chatSessionId": "sess_11e3f412-c174-45fc-aadb-6d3f0465f48f",
+        "timestamp": 1795879646348
+      },
+      {
+        "executionId": "754c22eb-3e43-462d-b66e-22de486999b0",
+        "chatSessionId": "sess_11e3f412-c174-45fc-aadb-6d3f0465f48f",
+        "timestamp": 1795879695327
+      }
+    ],
+    "2. Static analysis engine": [
+      {
+        "executionId": "754c22eb-3e43-462d-b66e-22de486999b0",
+        "chatSessionId": "sess_11e3f412-c174-45fc-aadb-6d3f0465f48f",
+        "timestamp": 1795879695362
+      }
+    ],
+    "3.1 Implement `burial.py`": [
+      {
+        "executionId": "669f862b-91e7-4b1e-940e-69fe0196ee30",
+        "chatSessionId": "sess_df1f0ed6-b6dc-4df1-bb83-6d8c7c812873",
+        "timestamp": 1795879937208
+      },
+      {
+        "executionId": "669f862b-91e7-4b1e-940e-69fe0196ee30",
+        "chatSessionId": "sess_df1f0ed6-b6dc-4df1-bb83-6d8c7c812873",
+        "timestamp": 1795879993742
+      }
+    ],
+    "3. Burial engine": [
+      {
+        "executionId": "669f862b-91e7-4b1e-940e-69fe0196ee30",
+        "chatSessionId": "sess_df1f0ed6-b6dc-4df1-bb83-6d8c7c812873",
+        "timestamp": 1795879993773
+      }
     ]
   }
 }

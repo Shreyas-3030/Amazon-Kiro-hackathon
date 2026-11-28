@@ -13,15 +13,15 @@ Implement a Python Flask application that performs static dead-code analysis on 
   - Create a minimal `app.py` that initialises a Flask application instance and reads `GEMINI_API_KEY` from the environment; leave route stubs as `# TODO`.
   - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5_
 
-- [ ] 2. Static analysis engine
-  - [ ] 2.1 Implement `analyzer.py` — reference collector and unused function detector
+- [x] 2. Static analysis engine
+  - [x] 2.1 Implement `analyzer.py` — reference collector and unused function detector
     - Define `analyze(code: str) -> dict` as the public entry point.
     - Walk all `ast.Name` (ctx=Load) and `ast.Attribute` nodes to build a referenced-names set; also collect called function names from `ast.Call` nodes.
     - Visit every top-level `ast.FunctionDef` / `ast.AsyncFunctionDef`; flag as unused if the name is not in the referenced-names set, has no `@app.route` decorator, and is not dunder-named.
     - Construct Issue objects with `id`, `type`, `name`, `start_line`, `end_line`, `line_count`, and `snippet` fields per the data model in the design.
     - _Requirements: 1.1, 1.2, 1.5_
 
-  - [ ] 2.2 Implement `analyzer.py` — unused import detector and unreachable statement detector
+  - [x] 2.2 Implement `analyzer.py` — unused import detector and unreachable statement detector
     - Visit every `ast.Import` and `ast.ImportFrom` node; resolve effective alias names; flag aliases not present in the referenced-names set.
     - For each statement list (`Module.body`, function/if/for/while/with/try branch bodies), locate the first `Return`/`Raise`/`Break`/`Continue`; group all subsequent statements into a single unreachable-code Issue.
     - Build and return the final `{"issues": [...], "summary": {"total_dead_lines": int, "total_issues": int}}` dict.
@@ -44,8 +44,8 @@ Implement a Python Flask application that performs static dead-code analysis on 
     - Verify `line_count` and `snippet` correctness against a known fixture.
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8_
 
-- [ ] 3. Burial engine
-  - [ ] 3.1 Implement `burial.py`
+- [x] 3. Burial engine
+  - [x] 3.1 Implement `burial.py`
     - Define `bury(code: str, issue_ids: list[str]) -> dict` as the public entry point.
     - Re-analyse `code` to resolve the current authoritative issue list; match supplied IDs against it (unrecognised IDs are silently ignored).
     - Build the set of `[start_line, end_line]` ranges to delete; merge overlapping or adjacent ranges.
