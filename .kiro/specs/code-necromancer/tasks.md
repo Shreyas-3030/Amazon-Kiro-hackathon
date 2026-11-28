@@ -88,7 +88,7 @@ Implement a Python Flask application that performs static dead-code analysis on 
     - Verify that a Gemini API exception triggers the fallback (mock to raise `Exception`).
     - _Requirements: 3.2, 3.3, 3.4_
 
-- [ ] 5. Checkpoint — backend engines complete
+- [x] 5. Checkpoint — backend engines complete
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 6. Flask routes and error handling
