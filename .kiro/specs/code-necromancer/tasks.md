@@ -6,7 +6,7 @@ Implement a Python Flask application that performs static dead-code analysis on 
 
 ## Tasks
 
-- [ ] 1. Project scaffolding
+- [x] 1. Project scaffolding
   - Create the top-level directory structure: `templates/`, `tests/`, `static/` (empty, for future assets).
   - Create `requirements.txt` listing `flask`, `gunicorn`, `google-genai`, and `hypothesis` (for property tests).
   - Create `.gitignore` excluding `.env`, `__pycache__/`, `*.pyc`, `.pytest_cache/`, and `*.egg-info/`.
