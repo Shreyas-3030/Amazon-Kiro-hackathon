@@ -62,6 +62,37 @@
         "chatSessionId": "sess_df1f0ed6-b6dc-4df1-bb83-6d8c7c812873",
         "timestamp": 1795879993773
       }
+    ],
+    "4.1 Implement `resurrection.py` — fallback engine and entry point": [
+      {
+        "executionId": "6173d887-f499-4c73-8093-22950717d3a7",
+        "chatSessionId": "sess_16b47bbf-1a93-4232-a197-6537492d3fb4",
+        "timestamp": 1795880134747
+      },
+      {
+        "executionId": "6173d887-f499-4c73-8093-22950717d3a7",
+        "chatSessionId": "sess_16b47bbf-1a93-4232-a197-6537492d3fb4",
+        "timestamp": 1795880167188
+      }
+    ],
+    "4.2 Implement `resurrection.py` — Gemini API path": [
+      {
+        "executionId": "6173d887-f499-4c73-8093-22950717d3a7",
+        "chatSessionId": "sess_16b47bbf-1a93-4232-a197-6537492d3fb4",
+        "timestamp": 1795880167592
+      },
+      {
+        "executionId": "6173d887-f499-4c73-8093-22950717d3a7",
+        "chatSessionId": "sess_16b47bbf-1a93-4232-a197-6537492d3fb4",
+        "timestamp": 1795880210044
+      }
+    ],
+    "4. Resurrection engine": [
+      {
+        "executionId": "6173d887-f499-4c73-8093-22950717d3a7",
+        "chatSessionId": "sess_16b47bbf-1a93-4232-a197-6537492d3fb4",
+        "timestamp": 1795880210076
+      }
     ]
   }
 }

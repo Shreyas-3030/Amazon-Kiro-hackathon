@@ -65,14 +65,14 @@ Implement a Python Flask application that performs static dead-code analysis on 
     - Verify unknown `issue_ids` do not raise errors.
     - _Requirements: 2.1, 2.2, 2.3, 2.4_
 
-- [ ] 4. Resurrection engine
-  - [ ] 4.1 Implement `resurrection.py` — fallback engine and entry point
+- [x] 4. Resurrection engine
+  - [x] 4.1 Implement `resurrection.py` — fallback engine and entry point
     - Define `resurrect(snippet: str, issue_type: str) -> dict` as the public entry point.
     - Implement `fallback_resurrect(snippet, issue_type)` with deterministic templates for `unused_function`, `unused_import`, and `unreachable_code` per the design table.
     - Wire the entry point to call the fallback when `GEMINI_API_KEY` is absent.
     - _Requirements: 3.1, 3.3, 3.4_
 
-  - [ ] 4.2 Implement `resurrection.py` — Gemini API path
+  - [x] 4.2 Implement `resurrection.py` — Gemini API path
     - When `GEMINI_API_KEY` is set, call `google.genai.Client(api_key=...).models.generate_content(model="gemini-2.0-flash", contents=prompt)`.
     - Parse the JSON response for `explanation` and `refactored_code` keys; on any exception (network, quota, parse failure) fall through to the fallback silently.
     - _Requirements: 3.2, 3.3_
