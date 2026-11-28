@@ -91,23 +91,23 @@ Implement a Python Flask application that performs static dead-code analysis on 
 - [x] 5. Checkpoint — backend engines complete
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 6. Flask routes and error handling
-  - [ ] 6.1 Implement `GET /` route in `app.py`
+- [x] 6. Flask routes and error handling
+  - [x] 6.1 Implement `GET /` route in `app.py`
     - Return `render_template("index.html")`.
     - _Requirements: 4.1_
 
-  - [ ] 6.2 Implement `POST /api/analyze` route in `app.py`
+  - [x] 6.2 Implement `POST /api/analyze` route in `app.py`
     - Validate that `code` is present and is a string; return HTTP 400 with `{"error": "..."}` if not.
     - Call `analyzer.analyze(code)`; catch `SyntaxError` and return HTTP 422 with `{"error": "Syntax error at line N: <message>"}`.
     - Return the analysis dict as JSON 200.
     - _Requirements: 1.1, 1.7, 1.8_
 
-  - [ ] 6.3 Implement `POST /api/bury` route in `app.py`
+  - [x] 6.3 Implement `POST /api/bury` route in `app.py`
     - Validate that `code` is a string and `issue_ids` is a list; return HTTP 400 if not.
     - Call `burial.bury(code, issue_ids)` and return the result as JSON 200.
     - _Requirements: 2.1, 2.5_
 
-  - [ ] 6.4 Implement `POST /api/resurrect` route in `app.py`
+  - [x] 6.4 Implement `POST /api/resurrect` route in `app.py`
     - Validate that `snippet` and `type` are present strings and that `type` is one of the three recognised values; return HTTP 400 if not.
     - Call `resurrection.resurrect(snippet, issue_type)` and return the result as JSON 200.
     - _Requirements: 3.1, 3.5_
