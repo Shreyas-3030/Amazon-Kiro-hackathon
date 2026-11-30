@@ -17,8 +17,8 @@ A Halloween-themed web app that finds dead Python code and lays each piece to re
 ## Local Setup
 
 ```bash
-git clone https://github.com/Shreyas-3030/code-necromancer.git
-cd code-necromancer
+git clone https://github.com/Shreyas-3030/Amazon-Kiro-hackathon.git
+cd Amazon-Kiro-hackathon
 
 python -m venv venv
 source venv/bin/activate
