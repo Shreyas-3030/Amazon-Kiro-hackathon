@@ -3,15 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
   <title>Code Necromancer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff8a1f' d='M12 2C6.9 2 3 5.6 3 10.4c0 2.8 1.3 4.9 3.3 6.1V19a1 1 0 0 0 1 1H9v2h2v-2h2v2h2v-2h1.7a1 1 0 0 0 1-1v-2.5c2-1.2 3.3-3.3 3.3-6.1C21 5.6 17.1 2 12 2z'/%3E%3Ccircle cx='8.6' cy='11' r='2.2' fill='%2307080c'/%3E%3Ccircle cx='15.4' cy='11' r='2.2' fill='%2307080c'/%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            crypt: ['"Creepster"', '"Georgia"', 'serif'],
-            serif: ['Georgia', '"Times New Roman"', 'serif'],
+            crypt: ['"Creepster"', 'Georgia', 'serif'],
+            engrave: ['"Cinzel"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
           },
           colors: {
             grave: { 900: '#0a0b10', 800: '#12141c', 700: '#1b1e29', 600: '#272b3a' },
@@ -24,110 +28,543 @@
     };
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Creepster&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    body {
+    :root {
+      --stone-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .66 0 0 0 0 .75 0 0 0 .9 -.32'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.24'/%3E%3C/svg%3E");
+    }
+    html { background: #06070b; }
+    body { min-height: 100vh; overflow-x: hidden; }
+    ::selection { background: rgba(52, 211, 153, .28); color: #ecfdf5; }
+
+    /* ===== Night sky: moonlight glow + stars (fixed, behind everything) ===== */
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
       background:
-        radial-gradient(ellipse at 50% -10%, rgba(255,122,0,0.14), transparent 55%),
-        radial-gradient(ellipse at 50% 120%, rgba(74,222,128,0.07), transparent 50%),
-        #0a0b10;
-      min-height: 100vh;
+        radial-gradient(circle at 88% 9%, rgba(226, 232, 255, .17) 0, rgba(226, 232, 255, .07) 12%, transparent 36%),
+        radial-gradient(ellipse 90% 55% at 50% 118%, rgba(16, 185, 129, .11), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 6% 104%, rgba(124, 58, 237, .12), transparent 70%),
+        linear-gradient(180deg, #0c0e18 0%, #07080d 55%, #06070b 100%);
     }
+    body::after {
+      content: ""; position: fixed; inset: 0 0 30% 0; z-index: -2; pointer-events: none;
+      background-image:
+        radial-gradient(1px 1px at 8% 14%, rgba(255,255,255,.75), transparent 70%),
+        radial-gradient(1px 1px at 17% 32%, rgba(255,255,255,.45), transparent 70%),
+        radial-gradient(1.5px 1.5px at 24% 9%, rgba(255,255,255,.6), transparent 70%),
+        radial-gradient(1px 1px at 33% 22%, rgba(255,255,255,.4), transparent 70%),
+        radial-gradient(1px 1px at 41% 6%, rgba(255,255,255,.55), transparent 70%),
+        radial-gradient(1.5px 1.5px at 52% 18%, rgba(255,255,255,.5), transparent 70%),
+        radial-gradient(1px 1px at 59% 36%, rgba(255,255,255,.35), transparent 70%),
+        radial-gradient(1px 1px at 66% 11%, rgba(255,255,255,.6), transparent 70%),
+        radial-gradient(1px 1px at 72% 27%, rgba(255,255,255,.4), transparent 70%),
+        radial-gradient(1.5px 1.5px at 79% 4%, rgba(255,255,255,.55), transparent 70%),
+        radial-gradient(1px 1px at 95% 31%, rgba(255,255,255,.45), transparent 70%),
+        radial-gradient(1px 1px at 4% 44%, rgba(255,255,255,.3), transparent 70%),
+        radial-gradient(1px 1px at 29% 47%, rgba(255,255,255,.3), transparent 70%),
+        radial-gradient(1px 1px at 47% 41%, rgba(255,255,255,.28), transparent 70%),
+        radial-gradient(1px 1px at 86% 49%, rgba(255,255,255,.3), transparent 70%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
+      mask-image: linear-gradient(to bottom, #000 35%, transparent);
+      animation: twinkle 7s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle { from { opacity: .5; } to { opacity: 1; } }
+
     .moon {
-      width: 72px; height: 72px; border-radius: 9999px;
-      background: radial-gradient(circle at 35% 35%, #fff7d6, #f3d98b 60%, #c9a94f);
-      box-shadow: 0 0 40px 10px rgba(243,217,139,0.35);
+      position: fixed; top: 30px; right: 7%; z-index: -1; width: 92px; height: 92px; border-radius: 50%; overflow: hidden;
+      background:
+        radial-gradient(circle at 64% 36%, rgba(150, 124, 70, .34), rgba(150, 124, 70, .14) 7%, transparent 10%),
+        radial-gradient(circle at 36% 62%, rgba(150, 124, 70, .28), rgba(150, 124, 70, .1) 9%, transparent 13%),
+        radial-gradient(circle at 70% 72%, rgba(150, 124, 70, .22), transparent 7%),
+        radial-gradient(circle at 32% 30%, #fffbea, #f6e3a6 48%, #d9bb6a 80%, #b39446);
+      box-shadow: 0 0 28px 6px rgba(246, 227, 166, .35), 0 0 90px 30px rgba(246, 227, 166, .12), 0 0 200px 90px rgba(200, 210, 255, .05);
     }
-    /* Tombstone silhouette: rounded top, flat bottom */
-    .tombstone-deco {
-      width: 34px; height: 46px;
-      background: linear-gradient(180deg, #3a3f55, #272b3a);
-      border-radius: 17px 17px 3px 3px;
-      border: 1px solid #4a5068;
-      position: relative;
+    .moon::after {
+      content: ""; position: absolute; top: 52%; left: -90%; width: 110%; height: 20px; border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(30, 33, 52, .75), rgba(30, 33, 52, 0) 70%);
+      filter: blur(3px); animation: cloud-drift 38s linear infinite;
     }
-    .tombstone-deco::after {
-      content: "RIP"; position: absolute; inset: 8px 0 auto 0;
-      text-align: center; font: 700 9px Georgia, serif; color: #8a92a8; letter-spacing: 1px;
+    @keyframes cloud-drift { from { transform: translateX(0); } to { transform: translateX(260%); } }
+
+    .bat { position: fixed; z-index: -1; pointer-events: none; color: #05060a; }
+    .bat path { fill: currentColor; }
+    .bat g { transform-box: fill-box; transform-origin: 50% 40%; animation: bat-flap .3s ease-in-out infinite alternate; }
+    .bat-1 { top: 70px; right: calc(7% + 120px); width: 30px; height: 15px; animation: bat-flight-1 19s ease-in-out infinite; }
+    .bat-2 { top: 64px; right: calc(7% + 30px); width: 21px; height: 11px; animation: bat-flight-2 24s ease-in-out infinite; }
+    @keyframes bat-flap { from { transform: scaleY(1); } to { transform: scaleY(.35); } }
+    @keyframes bat-flight-1 {
+      0%, 100% { transform: translate(0, 0) rotate(-4deg); } 25% { transform: translate(-70px, 26px) rotate(6deg); }
+      50% { transform: translate(-150px, -4px) rotate(-6deg); } 75% { transform: translate(-60px, -24px) rotate(4deg); }
     }
-    .glow-title { text-shadow: 0 0 12px rgba(255,122,0,0.55), 0 0 30px rgba(255,122,0,0.25); }
-    .ground-line {
-      height: 6px;
-      background: repeating-linear-gradient(90deg, #1b1e29 0 14px, #12141c 14px 22px);
+    @keyframes bat-flight-2 {
+      0%, 100% { transform: translate(0, 0); } 30% { transform: translate(40px, 30px) rotate(8deg); }
+      60% { transform: translate(-50px, 46px) rotate(-6deg); }
     }
-    textarea.editor { tab-size: 4; }
-    textarea.editor:focus { box-shadow: 0 0 0 2px rgba(255,122,0,0.45); outline: none; }
+
+    /* ===== Low-lying fog (fixed to the bottom of the screen) ===== */
+    .fog {
+      position: fixed; left: 0; right: 0; bottom: 0; height: 34vh; overflow: hidden; pointer-events: none;
+      -webkit-mask-image: linear-gradient(to top, #000 30%, transparent);
+      mask-image: linear-gradient(to top, #000 30%, transparent);
+    }
+    .fog-back { z-index: -1; }
+    .fog-front { z-index: 30; opacity: .5; }
+    .fog-layer {
+      position: absolute; left: 0; bottom: -6vh; width: 200%; height: 100%; will-change: transform;
+      background-repeat: repeat-x; background-size: 50% 100%;
+      background-image:
+        radial-gradient(ellipse 20% 42% at 16% 72%, rgba(203, 213, 225, .13), transparent 70%),
+        radial-gradient(ellipse 26% 48% at 42% 84%, rgba(203, 213, 225, .15), transparent 70%),
+        radial-gradient(ellipse 18% 36% at 64% 70%, rgba(203, 213, 225, .11), transparent 70%),
+        radial-gradient(ellipse 16% 44% at 85% 82%, rgba(203, 213, 225, .14), transparent 70%);
+      animation: fog-drift 75s linear infinite;
+    }
+    .fog-layer-slow {
+      bottom: -12vh; opacity: .9; animation-duration: 120s; animation-direction: reverse;
+      background-image:
+        radial-gradient(ellipse 24% 40% at 26% 80%, rgba(167, 243, 208, .07), transparent 70%),
+        radial-gradient(ellipse 20% 46% at 58% 86%, rgba(196, 181, 253, .07), transparent 70%),
+        radial-gradient(ellipse 15% 38% at 82% 76%, rgba(167, 243, 208, .06), transparent 70%);
+    }
+    .fog-layer-front { bottom: -14vh; animation-duration: 95s; }
+    @keyframes fog-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+
+    /* ===== Header ===== */
+    .title {
+      display: inline-flex; align-items: center; justify-content: center; gap: .3em;
+      font-size: clamp(2rem, 7.5vw, 4.75rem); line-height: 1.05; letter-spacing: .03em; color: #ff8a1f;
+      text-shadow: 0 0 6px rgba(255, 138, 31, .55), 0 0 26px rgba(255, 106, 0, .42), 0 0 70px rgba(255, 70, 0, .26), 0 3px 0 #3b1500;
+      animation: title-flicker 7s linear infinite;
+    }
+    .title-skull { display: inline-block; flex: none; width: .74em; height: .74em; color: #ffb066; filter: drop-shadow(0 0 10px rgba(255, 122, 0, .65)); }
+    @keyframes title-flicker { 0%, 91%, 100% { opacity: 1; } 92% { opacity: .8; } 93% { opacity: 1; } 95% { opacity: .88; } 96% { opacity: 1; } }
+    .tagline { margin-top: 1rem; font-size: clamp(.92rem, 1.6vw, 1.06rem); color: #9aa3b8; }
+    .tagline .t-raise { color: #ffb066; font-weight: 600; }
+    .tagline .t-bury { color: #fbbf24; font-weight: 600; }
+    .tagline .t-resurrect { color: #5eead4; font-weight: 600; }
+
+    /* ===== Shared controls ===== */
+    .section-title { display: inline-flex; align-items: center; font-family: "Cinzel", Georgia, serif; font-weight: 700; font-size: 1.3rem; letter-spacing: .07em; color: #e6eaf2; text-shadow: 0 0 18px rgba(167, 139, 250, .28); }
+    .section-title svg { width: 1.2rem; height: 1.2rem; margin: 0 .6rem 0 0; color: #c4b5fd; }
+    .flame { stroke: #fbbf24; fill: rgba(251, 191, 36, .3); transform-box: fill-box; transform-origin: 50% 100%; animation: flame-flicker 2.2s ease-in-out infinite; }
+    @keyframes flame-flicker {
+      0%, 100% { transform: scale(1, 1) skewX(0deg); opacity: 1; } 20% { transform: scale(.92, 1.08) skewX(-4deg); opacity: .85; }
+      40% { transform: scale(1.05, .95) skewX(3deg); opacity: 1; } 60% { transform: scale(.96, 1.05) skewX(-2deg); opacity: .8; }
+      80% { transform: scale(1.02, .97) skewX(2deg); opacity: .95; }
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; border-radius: 10px;
+      padding: .6rem 1.1rem; font: 600 14px/1.2 "Inter", ui-sans-serif, sans-serif; letter-spacing: .01em;
+      transition: transform .2s ease, box-shadow .3s ease, background-color .3s, border-color .3s, color .3s, opacity .2s;
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px) scale(.99); }
+    .btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+    .btn-sm { padding: .45rem .85rem; font-size: 13px; border-radius: 9px; }
+    .btn .trail { margin: 0 0 0 .55rem; opacity: .7; }
+    .btn-raise {
+      padding: .72rem 1.4rem; font-size: 15px; color: #1f0e02;
+      background: linear-gradient(180deg, #ffb25e 0%, #ff8a1f 48%, #ef6a00 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 0 0 1px rgba(255, 138, 31, .45), 0 10px 28px -10px rgba(255, 122, 0, .75);
+    }
+    .btn-raise:hover:not(:disabled) { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 0 0 1px rgba(255, 176, 102, .75), 0 0 26px rgba(255, 122, 0, .55), 0 0 60px rgba(255, 90, 0, .25); }
+    .btn-resurrect {
+      color: #03302a; background: linear-gradient(180deg, #8ff5d2 0%, #34d399 50%, #14b8a6 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 0 0 1px rgba(52, 211, 153, .45), 0 10px 26px -10px rgba(16, 185, 129, .8);
+    }
+    .btn-resurrect:hover:not(:disabled) { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 0 0 1px rgba(110, 231, 183, .8), 0 0 24px rgba(45, 212, 191, .6), 0 0 56px rgba(34, 211, 238, .28); }
+    .btn-resurrect:disabled { opacity: .8; cursor: progress; }
+    .btn-resurrect:disabled svg { animation: bolt-charge .7s ease-in-out infinite alternate; }
+    @keyframes bolt-charge { from { opacity: .35; transform: scale(.88); } to { opacity: 1; transform: scale(1.15); } }
+    .btn-bury {
+      color: #fde68a; border: 1px solid rgba(245, 158, 11, .45);
+      background: linear-gradient(180deg, rgba(127, 29, 29, .92) 0%, rgba(88, 20, 14, .95) 55%, rgba(120, 53, 15, .92) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 220, 160, .18), 0 10px 24px -12px rgba(220, 38, 38, .6);
+    }
+    .btn-bury:hover:not(:disabled) { color: #fff7e6; border-color: rgba(251, 191, 36, .85); transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 220, 160, .25), 0 0 0 1px rgba(245, 158, 11, .35), 0 0 24px rgba(245, 158, 11, .38), 0 0 54px rgba(220, 38, 38, .3); }
+    .btn-ghost { padding: .5rem .9rem; font-size: 13px; color: #d6dbe6; background: rgba(255, 255, 255, .035); border: 1px solid rgba(148, 163, 184, .2); }
+    .btn-ghost:hover { color: #fff; border-color: rgba(167, 139, 250, .55); box-shadow: 0 0 18px rgba(139, 92, 246, .25); }
+    .btn-copy { color: #a7f3d0; background: rgba(16, 185, 129, .08); border: 1px solid rgba(45, 212, 191, .45); }
+    .btn-copy:hover { color: #ecfdf5; border-color: rgba(110, 231, 183, .85); box-shadow: 0 0 18px rgba(45, 212, 191, .35); }
+    .btn-copy.is-copied { color: #022c22; background: linear-gradient(180deg, #6ee7b7, #2dd4bf); border-color: transparent; }
+    .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center; flex: none; width: 36px; height: 36px; border-radius: 10px;
+      color: #9aa3b8; background: rgba(255, 255, 255, .03); border: 1px solid rgba(148, 163, 184, .16); transition: color .2s, border-color .2s, box-shadow .2s;
+    }
+    .icon-btn svg { width: 18px; height: 18px; }
+    .icon-btn:hover { color: #fff; border-color: rgba(45, 212, 191, .5); box-shadow: 0 0 14px rgba(45, 212, 191, .3); }
+    .icon-btn-sm { width: 28px; height: 28px; border-radius: 8px; }
+    .icon-btn-sm svg { width: 15px; height: 15px; }
+    .icon-btn-danger:hover { border-color: rgba(251, 113, 133, .6); box-shadow: 0 0 14px rgba(225, 29, 72, .35); }
+    .btn:focus-visible, .potion-tag:focus-visible, .icon-btn:focus-visible { outline: 2px solid rgba(110, 231, 183, .9); outline-offset: 3px; }
     .hidden-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+    .hidden-input:focus-visible + label { outline: 2px solid rgba(167, 139, 250, .85); outline-offset: 3px; }
+    .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+    .blood-banner {
+      border-radius: 12px; padding: .8rem 1rem; color: #fecdd3; border: 1px solid rgba(225, 29, 72, .5);
+      background: linear-gradient(135deg, rgba(76, 5, 25, .88), rgba(40, 6, 14, .88));
+      box-shadow: 0 0 24px rgba(225, 29, 72, .2), inset 0 1px 0 rgba(255, 255, 255, .05);
+    }
+
+    /* ===== The Séance Chamber: obsidian altar ===== */
+    .altar {
+      position: relative; border-radius: 22px; border: 1px solid rgba(148, 163, 184, .12);
+      background:
+        linear-gradient(115deg, rgba(255, 255, 255, .045) 0%, transparent 26%, transparent 72%, rgba(255, 255, 255, .02) 100%),
+        radial-gradient(130% 70% at 50% -10%, rgba(139, 92, 246, .11), transparent 60%),
+        radial-gradient(90% 60% at 50% 120%, rgba(16, 185, 129, .07), transparent 60%),
+        linear-gradient(180deg, rgba(16, 18, 27, .96) 0%, rgba(7, 8, 12, .97) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), inset 0 0 0 1px rgba(0, 0, 0, .5), 0 40px 80px -30px rgba(0, 0, 0, .9), 0 0 60px -22px rgba(124, 58, 237, .4);
+    }
+    .altar::after {
+      content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, .24), 0 0 34px rgba(16, 185, 129, .16), 0 0 80px rgba(139, 92, 246, .12);
+      opacity: .3; animation: altar-breathe 6s ease-in-out infinite;
+    }
+    @keyframes altar-breathe { 0%, 100% { opacity: .25; } 50% { opacity: .9; } }
+    .altar-candle { position: absolute; top: -44px; width: 22px; height: 46px; pointer-events: none; }
+    .altar-candle-left { left: 30px; }
+    .altar-candle-right { right: 30px; }
+    .candle-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flame-flicker 1.9s ease-in-out infinite; }
+    .candle-halo { animation: halo-pulse 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes halo-pulse { 0%, 100% { opacity: .75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
+    .relic-label { margin-right: .3rem; font-family: "Cinzel", Georgia, serif; font-size: 11px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: #7c8598; }
+
+    /* Haunted sample pills: potion / relic tags */
+    .potion-tag {
+      position: relative; display: inline-flex; align-items: center; padding: .42rem 1rem .42rem 1.55rem;
+      border-radius: 999px; font: 600 13px/1.2 "Inter", ui-sans-serif, sans-serif;
+      color: rgb(var(--tint-text)); border: 1px solid rgba(var(--tint), .45);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, 0) 38%),
+        linear-gradient(180deg, rgba(var(--tint), .05) 0 52%, rgba(var(--tint), .3) 56%, rgba(var(--tint), .16) 100%), #0b0d13;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), inset 0 -6px 12px rgba(0, 0, 0, .35), 0 4px 14px -6px rgba(0, 0, 0, .8);
+      transform-origin: 12px 50%;
+      transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s, border-color .3s, color .3s;
+    }
+    .potion-tag::before {
+      content: ""; position: absolute; left: 3px; top: 3px; bottom: 3px; width: 14px; border-radius: 999px 3px 3px 999px;
+      background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .18) 0 1px, transparent 1px 3px), linear-gradient(180deg, #c08a58, #8a5a33 60%, #6b4426);
+      box-shadow: inset 0 1px 0 rgba(255, 235, 200, .35), 1px 0 0 rgba(0, 0, 0, .45);
+    }
+    .potion-tag:hover {
+      transform: translateY(-2px) rotate(-2deg); color: #fff; border-color: rgba(var(--tint), .9);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 0 1px rgba(var(--tint), .25), 0 0 20px rgba(var(--tint), .38), 0 8px 22px -8px rgba(var(--tint), .5);
+    }
+    .potion-tag:active { transform: translateY(0) scale(.98); }
+    .potion-amber { --tint: 245, 158, 11; --tint-text: 252, 211, 77; }
+    .potion-emerald { --tint: 16, 185, 129; --tint-text: 110, 231, 183; }
+    .potion-tag .bubble { transform-box: fill-box; transform-origin: center; }
+    .potion-tag:hover .bubble { animation: bubble-rise 1.1s ease-in infinite; }
+    .potion-tag:hover .bubble-2 { animation-delay: .45s; }
+    @keyframes bubble-rise { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-5px); opacity: 0; } }
+
+    /* Code editor well with line numbers */
+    .code-well {
+      position: relative; display: flex; isolation: isolate; overflow: hidden; border-radius: 14px;
+      background: linear-gradient(180deg, #05060a, #07090e); border: 1px solid rgba(148, 163, 184, .14);
+      box-shadow: inset 0 2px 12px rgba(0, 0, 0, .8), inset 0 0 0 1px rgba(0, 0, 0, .6), 0 1px 0 rgba(255, 255, 255, .04);
+      transition: border-color .3s, box-shadow .3s;
+    }
+    .code-well:focus-within { border-color: rgba(52, 211, 153, .55); box-shadow: inset 0 2px 12px rgba(0, 0, 0, .8), 0 0 0 3px rgba(16, 185, 129, .14), 0 0 26px rgba(16, 185, 129, .2); }
+    .code-gutter { position: relative; z-index: 1; flex: none; width: 3.4rem; overflow: hidden; user-select: none; border-right: 1px solid rgba(148, 163, 184, .08); background: rgba(255, 255, 255, .012); }
+    .code-gutter-lines { position: absolute; top: 0; left: 0; right: 0; padding: 12px 12px 12px 0; text-align: right; white-space: pre; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; line-height: 22px; color: #3c4454; will-change: transform; }
+    .code-active-line {
+      position: absolute; z-index: 0; top: 0; left: 0; right: 0; height: 22px; pointer-events: none; opacity: 0; transition: opacity .2s;
+      background: linear-gradient(90deg, rgba(52, 211, 153, .11), rgba(52, 211, 153, .04) 45%, rgba(52, 211, 153, 0));
+      box-shadow: inset 2px 0 0 rgba(52, 211, 153, .75);
+    }
+    .code-well:focus-within .code-active-line { opacity: 1; }
+    textarea.code-input {
+      position: relative; z-index: 1; display: block; flex: 1 1 0%; min-width: 0; margin: 0; padding: 12px 16px 12px 14px;
+      background: transparent; border: 0; outline: none; color: #86efac; caret-color: #34d399;
+      font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13.5px; line-height: 22px;
+      white-space: pre; overflow-wrap: normal; overflow: auto; tab-size: 4;
+      scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, .25) transparent;
+    }
+    textarea.code-input::placeholder { color: rgba(139, 148, 168, .5); }
+    .summoning { color: #6ee7b7; font-size: 14px; font-weight: 500; }
+    .summoning svg { filter: drop-shadow(0 0 6px rgba(52, 211, 153, .7)); }
+
+    /* ===== The Graveyard ===== */
+    .graveyard-summary:empty { display: none; }
+    .graveyard-summary { padding: .3rem .8rem; border-radius: 999px; font-size: 12px; font-weight: 500; color: #9aa3b8; background: rgba(255, 255, 255, .025); border: 1px solid rgba(148, 163, 184, .14); font-variant-numeric: tabular-nums; }
+    .graveyard-plot { padding: 1.5rem .25rem 1.1rem; }
+    .graveyard-ground { height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(52, 211, 153, .22) 20%, rgba(167, 139, 250, .22) 80%, transparent); box-shadow: 0 0 18px rgba(52, 211, 153, .18); }
+    .graveyard-empty { display: flex; flex-direction: column; align-items: center; gap: .9rem; padding: 2.5rem 1rem; text-align: center; font-family: "Cinzel", Georgia, serif; font-size: 15px; letter-spacing: .05em; color: #8b94a8; }
+    .graveyard-empty-icon { width: 44px; height: 44px; color: rgba(167, 243, 208, .6); filter: drop-shadow(0 0 12px rgba(52, 211, 153, .35)); animation: ghost-float 4s ease-in-out infinite; }
+    @keyframes ghost-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+    .tombstone {
+      --rim: rgba(255, 255, 255, .02); --ring: rgba(0, 0, 0, 0); --glow-a: rgba(0, 0, 0, 0); --glow-b: rgba(0, 0, 0, 0);
+      position: relative; justify-self: center; width: 100%; max-width: 260px;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: .7rem;
+      padding: 1.85rem 1rem .95rem; text-align: center; color: #aeb8c9; cursor: pointer; outline: none;
+      border-radius: 50% 50% 10px 10px / 22% 22% 10px 10px;
+      border: 1px solid rgba(148, 163, 184, .16);
+      background:
+        var(--stone-grain),
+        radial-gradient(120% 60% at 28% 0%, rgba(255, 255, 255, .075), transparent 60%),
+        radial-gradient(70% 35% at 85% 100%, rgba(74, 222, 128, .05), transparent 70%),
+        linear-gradient(180deg, #1e2430 0%, #12161f 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .1), inset 0 0 0 1px var(--rim), inset 0 -18px 28px -14px rgba(0, 0, 0, .65),
+        0 0 0 1px var(--ring), 0 0 28px var(--glow-a), 0 0 70px var(--glow-b), 0 22px 28px -16px rgba(0, 0, 0, .9);
+      transition: transform .4s cubic-bezier(.2, .8, .2, 1), box-shadow .4s ease, border-color .4s ease;
+      animation: grave-rise .85s cubic-bezier(.2, .8, .2, 1) backwards;
+    }
+    .tombstone::before {
+      content: ""; position: absolute; inset: 8px; border-radius: inherit; pointer-events: none;
+      border: 1px solid rgba(0, 0, 0, .5); box-shadow: 0 1px 0 rgba(255, 255, 255, .05), inset 0 1px 0 rgba(255, 255, 255, .03);
+    }
+    .tombstone::after {
+      content: ""; position: absolute; left: -9%; right: -9%; bottom: -9px; height: 18px; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(ellipse at 50% 35%, #1b1812 0%, #0e0d0a 55%, rgba(8, 8, 7, 0) 72%);
+    }
+    .tombstone-head, .tombstone-base { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; }
+    .tombstone-head { gap: .4rem; }
+    .tombstone-base { gap: .5rem; }
+    .tombstone-rip {
+      padding-left: .42em; font-family: "Cinzel", Georgia, serif; font-weight: 800; font-size: 14px; letter-spacing: .42em;
+      color: #07090d; text-shadow: 0 1px 0 rgba(255, 255, 255, .2), 0 -1px 0 rgba(0, 0, 0, .6); transition: color .4s, text-shadow .4s;
+    }
+    .tombstone-name {
+      font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 600; font-size: 15px; line-height: 1.35; overflow-wrap: anywhere;
+      color: #d3dae6; text-shadow: 0 -1px 0 rgba(0, 0, 0, .9), 0 1px 0 rgba(255, 255, 255, .05); transition: color .4s, text-shadow .4s;
+    }
+    .tombstone-epitaph { padding-left: .2em; font-family: "Cinzel", Georgia, serif; font-size: 10.5px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #737d91; text-shadow: 0 -1px 0 rgba(0, 0, 0, .7); }
+    .tombstone-lines { font-size: 11.5px; color: #8b94a8; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+    .tombstone:hover, .tombstone:focus-visible {
+      --rim: rgba(45, 212, 191, .1); --ring: rgba(45, 212, 191, .22); --glow-a: rgba(16, 185, 129, .38); --glow-b: rgba(34, 211, 238, .16);
+      transform: translateY(-5px); border-color: rgba(45, 212, 191, .6);
+    }
+    .tombstone:focus-visible { outline: 2px solid rgba(94, 234, 212, .7); outline-offset: 5px; }
+    .tombstone:hover .tombstone-name, .tombstone:focus-visible .tombstone-name { color: #ecfeff; text-shadow: 0 -1px 0 rgba(0, 0, 0, .9), 0 0 14px rgba(45, 212, 191, .65); }
+    .tombstone:hover .tombstone-rip, .tombstone:focus-visible .tombstone-rip { color: #0a2a26; text-shadow: 0 1px 0 rgba(94, 234, 212, .3), 0 -1px 0 rgba(0, 0, 0, .55); }
+    .tombstone:has(.bury-toggle:hover), .tombstone:has(.bury-checkbox:checked) {
+      --rim: rgba(245, 158, 11, .12); --ring: rgba(245, 158, 11, .3); --glow-a: rgba(245, 158, 11, .32); --glow-b: rgba(220, 38, 38, .22);
+      border-color: rgba(245, 158, 11, .65);
+    }
+    .tombstone:has(.bury-toggle:hover) .tombstone-name, .tombstone:has(.bury-checkbox:checked) .tombstone-name { color: #fde68a; text-shadow: 0 -1px 0 rgba(0, 0, 0, .9), 0 0 14px rgba(245, 158, 11, .5); }
+    .tombstone:has(.bury-toggle:hover) .tombstone-rip, .tombstone:has(.bury-checkbox:checked) .tombstone-rip { color: #2a0d07; text-shadow: 0 1px 0 rgba(251, 191, 36, .28), 0 -1px 0 rgba(0, 0, 0, .55); }
+
+    .bury-toggle {
+      display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .7rem .3rem .55rem; border-radius: 999px; cursor: pointer;
+      font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #8b94a8;
+      background: rgba(3, 5, 9, .45); border: 1px solid rgba(148, 163, 184, .16); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .5);
+      transition: color .25s, border-color .25s, background .25s, box-shadow .25s;
+    }
+    .bury-toggle:hover { color: #fcd34d; border-color: rgba(245, 158, 11, .6); background: rgba(69, 10, 10, .55); box-shadow: 0 0 14px rgba(245, 158, 11, .28), inset 0 1px 2px rgba(0, 0, 0, .5); }
+    .bury-toggle:has(.bury-checkbox:checked) { color: #fff7ed; border-color: rgba(245, 158, 11, .75); background: linear-gradient(135deg, rgba(153, 27, 27, .85), rgba(180, 83, 9, .75)); box-shadow: 0 0 16px rgba(220, 38, 38, .35); }
+    .bury-checkbox { width: 13px; height: 13px; margin: 0; accent-color: #f59e0b; cursor: pointer; }
+    .bury-checkbox:focus-visible { outline: 2px solid rgba(251, 191, 36, .9); outline-offset: 2px; }
+    .bury-toggle-icon { display: inline-block; width: 13px; height: 13px; }
+
+    .type-badge { display: inline-block; font-family: "Inter", ui-sans-serif, sans-serif; padding: 3px 9px; border-radius: 999px; border: 1px solid; font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+    .badge-import { color: #6ee7b7; border-color: rgba(45, 212, 191, .55); background: linear-gradient(135deg, rgba(16, 185, 129, .24), rgba(20, 184, 166, .1)); box-shadow: 0 0 12px rgba(45, 212, 191, .18), inset 0 1px 0 rgba(255, 255, 255, .08); }
+    .badge-function { color: #fcd34d; border-color: rgba(251, 191, 36, .55); background: linear-gradient(135deg, rgba(245, 158, 11, .26), rgba(234, 179, 8, .1)); box-shadow: 0 0 12px rgba(251, 191, 36, .16), inset 0 1px 0 rgba(255, 255, 255, .08); }
+    .badge-unreachable { color: #e9d5ff; border-color: rgba(192, 132, 252, .55); background: linear-gradient(135deg, rgba(139, 92, 246, .3), rgba(225, 29, 72, .2)); box-shadow: 0 0 12px rgba(168, 85, 247, .22), inset 0 1px 0 rgba(255, 255, 255, .08); }
+    .badge-unknown { color: #c9d1e0; border-color: rgba(148, 163, 184, .4); background: rgba(148, 163, 184, .1); }
+
+    /* Tombstones rise from the ground when raised, and sink back into it when buried. */
+    @keyframes grave-rise {
+      from { transform: translateY(calc(100% + 12px)); clip-path: inset(-80px -80px 100% -80px); opacity: 0; }
+      55% { opacity: 1; }
+      to { transform: translateY(0); clip-path: inset(-80px -80px -12px -80px); opacity: 1; }
+    }
+    .tombstone.is-buried { pointer-events: none; animation: grave-sink 1.05s cubic-bezier(.5, 0, .75, .3) forwards; }
+    @keyframes grave-sink {
+      0% { transform: translateY(0); clip-path: inset(-80px -80px -12px -80px); opacity: 1; filter: brightness(1); }
+      14% { transform: translateY(-6px); clip-path: inset(-80px -80px -18px -80px); }
+      65% { opacity: 1; }
+      100% { transform: translateY(calc(100% + 12px)); clip-path: inset(-80px -80px 100% -80px); opacity: 0; filter: brightness(.45); }
+    }
+
+    /* ===== Detail / Resurrect modal ===== */
+    .necro-backdrop { background: radial-gradient(ellipse at 50% 40%, rgba(4, 30, 26, .55), rgba(2, 3, 6, .88) 70%); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    .spectral-panel {
+      position: relative; border-radius: 18px; border: 1px solid transparent;
+      background:
+        linear-gradient(180deg, #0c1118 0%, #080b10 100%) padding-box,
+        linear-gradient(135deg, rgba(110, 231, 183, .9), rgba(34, 211, 238, .55) 45%, rgba(52, 211, 153, .25) 70%, rgba(34, 211, 238, .75)) border-box;
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, .08), 0 0 28px rgba(16, 185, 129, .3), 0 0 80px rgba(34, 211, 238, .14), 0 40px 90px -30px rgba(0, 0, 0, .95), inset 0 0 50px rgba(16, 185, 129, .06);
+      animation: spectral-in .4s cubic-bezier(.2, .8, .2, 1), spectral-pulse 5s ease-in-out .4s infinite;
+      scrollbar-width: thin; scrollbar-color: rgba(45, 212, 191, .3) transparent;
+    }
+    @keyframes spectral-in { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+    @keyframes spectral-pulse {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(34, 211, 238, .08), 0 0 28px rgba(16, 185, 129, .3), 0 0 80px rgba(34, 211, 238, .14), 0 40px 90px -30px rgba(0, 0, 0, .95), inset 0 0 50px rgba(16, 185, 129, .06); }
+      50% { box-shadow: 0 0 0 1px rgba(34, 211, 238, .16), 0 0 40px rgba(16, 185, 129, .42), 0 0 110px rgba(34, 211, 238, .22), 0 40px 90px -30px rgba(0, 0, 0, .95), inset 0 0 60px rgba(16, 185, 129, .09); }
+    }
+    .modal-eyebrow { font-family: "Cinzel", Georgia, serif; font-size: 11px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: rgba(94, 234, 212, .75); }
+    .modal-title { margin-top: .3rem; font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 600; font-size: clamp(1.25rem, 3vw, 1.6rem); color: #ecfeff; text-shadow: 0 0 18px rgba(45, 212, 191, .45); overflow-wrap: anywhere; }
+    .meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+    @media (min-width: 640px) { .meta-grid { grid-template-columns: 1.3fr 1.6fr .8fr .8fr; } }
+    .meta-cell { padding: .55rem .75rem; border-radius: 10px; background: rgba(255, 255, 255, .025); border: 1px solid rgba(148, 163, 184, .1); }
+    .meta-cell dt { font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #6b7487; }
+    .meta-cell dd { margin-top: .3rem; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; color: #dbe3ee; overflow-wrap: anywhere; }
+
+    .code-pane { border-radius: 12px; overflow: hidden; background: #06080c; border: 1px solid rgba(148, 163, 184, .12); }
+    .code-pane-old { border-color: rgba(251, 113, 133, .25); }
+    .code-pane-new { border-color: rgba(45, 212, 191, .35); box-shadow: 0 0 22px -6px rgba(16, 185, 129, .35); }
+    .code-pane-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .5rem .8rem; font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #8b94a8; background: rgba(255, 255, 255, .02); border-bottom: 1px solid rgba(148, 163, 184, .1); }
+    .code-pane-old .code-pane-head { color: #fda4af; }
+    .code-pane-new .code-pane-head { color: #5eead4; }
+    .code-pane-meta { font-family: "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0; text-transform: none; opacity: .8; }
+    .diff-code { margin: 0; padding: .5rem 0; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12.5px; line-height: 20px; color: #cbd5e1; scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, .25) transparent; }
+    .diff-lines { display: block; }
+    .diff-row { display: flex; white-space: pre-wrap; padding-right: .9rem; }
+    .diff-ln { flex: none; width: 3.2em; padding-right: .8em; text-align: right; color: #3b4352; user-select: none; }
+    .diff-sign { flex: none; width: 1.3em; text-align: center; color: #3b4352; user-select: none; }
+    .diff-text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+    .diff-del { background: rgba(225, 29, 72, .12); box-shadow: inset 2px 0 0 #fb7185; }
+    .diff-del .diff-sign { color: #fb7185; }
+    .diff-del .diff-text { color: #fecdd3; }
+    .diff-add { background: rgba(16, 185, 129, .12); box-shadow: inset 2px 0 0 #34d399; }
+    .diff-add .diff-sign { color: #34d399; }
+    .diff-add .diff-text { color: #d1fae5; }
+    .resurrection { margin-top: 1.4rem; padding-top: 1.3rem; border-top: 1px solid rgba(45, 212, 191, .18); animation: rise-in .5s cubic-bezier(.2, .8, .2, 1); }
+    @keyframes rise-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .res-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+    .res-title { display: inline-flex; align-items: center; font-family: "Cinzel", Georgia, serif; font-weight: 700; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: #99f6e4; text-shadow: 0 0 14px rgba(45, 212, 191, .5); }
+    .spirit-note { display: flex; gap: .75rem; margin-top: .9rem; padding: .85rem 1rem; border-radius: 12px; line-height: 1.6; color: #d5f5ec; background: linear-gradient(135deg, rgba(16, 185, 129, .1), rgba(34, 211, 238, .05)); border: 1px solid rgba(45, 212, 191, .22); }
+    .spirit-note-label { margin-bottom: .15rem; font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #5eead4; }
+    .diff-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; margin-top: 1rem; }
+    @media (min-width: 768px) { .diff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* ===== Footer: graveyard hill + fence silhouette ===== */
+    .site-footer { position: relative; margin-top: 2.5rem; }
+    .footer-scene {
+      position: relative; height: 150px;
+      background:
+        radial-gradient(ellipse 55% 85% at 50% 100%, rgba(52, 211, 153, .1), transparent 70%),
+        radial-gradient(ellipse 35% 70% at 82% 100%, rgba(139, 92, 246, .13), transparent 70%),
+        radial-gradient(ellipse 35% 70% at 15% 100%, rgba(139, 92, 246, .09), transparent 70%);
+    }
+    @media (min-width: 640px) { .footer-scene { height: 190px; } }
+    @media (min-width: 1024px) { .footer-scene { height: 220px; } }
+    .footer-svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+    .footer-text { position: absolute; left: 0; right: 0; bottom: 12px; z-index: 1; text-align: center; font-size: 12px; letter-spacing: .08em; color: #6b7487; }
+    .jack-face { animation: jack-flicker 3.2s ease-in-out infinite; }
+    @keyframes jack-flicker { 0%, 100% { opacity: 1; } 30% { opacity: .78; } 34% { opacity: .95; } 60% { opacity: .85; } 63% { opacity: 1; } }
+    .crypt-door { animation: crypt-glow 5s ease-in-out infinite; }
+    @keyframes crypt-glow { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
+    }
   </style>
 </head>
-<body class="text-ghost-300 font-mono antialiased">
+<body class="font-sans text-ghost-300 antialiased">
+
+  <!-- ===== Shared SVG paint servers (decorative) ===== -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="g-candle-halo">
+        <stop offset="0" stop-color="#fbbf24" stop-opacity=".5"/>
+        <stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="g-candle-flame" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff7cc"/>
+        <stop offset=".55" stop-color="#fbbf24"/>
+        <stop offset="1" stop-color="#f97316"/>
+      </linearGradient>
+      <linearGradient id="g-candle-wax" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#b9b09a"/>
+        <stop offset=".45" stop-color="#ede5d1"/>
+        <stop offset="1" stop-color="#9c937e"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- ===== Low-lying fog behind the page ===== -->
+  <div class="fog fog-back" aria-hidden="true">
+    <div class="fog-layer"></div>
+    <div class="fog-layer fog-layer-slow"></div>
+  </div>
 
   <!-- ===== Header ===== -->
-  <header class="relative pt-8 pb-6 text-center overflow-hidden">
-    <div class="absolute right-6 top-4 moon hidden sm:block" aria-hidden="true"></div>
-    <div class="flex items-end justify-center gap-3 mb-3" aria-hidden="true">
-      <div class="tombstone-deco" style="transform: scale(0.8);"></div>
-      <div class="tombstone-deco" style="transform: scale(1.2);"></div>
-      <div class="tombstone-deco" style="transform: scale(0.9);"></div>
-    </div>
-    <h1 class="font-crypt text-5xl sm:text-6xl text-ember-400 glow-title tracking-wide">
-      &#9760; Code Necromancer &#9760;
+  <header class="relative pt-10 sm:pt-14 pb-10 sm:pb-14 px-4 text-center">
+    <div class="moon hidden sm:block" aria-hidden="true"></div>
+    <svg class="bat bat-1 hidden sm:block" viewBox="0 0 64 32" aria-hidden="true" focusable="false"><g><path d="M32 10L34.5 5.5 35.5 9.5C42 9 50 3 63 5.5C59 8 57.5 11 56.5 15C54 12.5 50 12.5 48 14.5C46.5 16 45.5 18 45 20.5C42.5 18 39.5 18 38 19.5C36.5 21 35 23 34 26L32 24 30 26C29 23 27.5 21 26 19.5C24.5 18 21.5 18 19 20.5C18.5 18 17.5 16 16 14.5C14 12.5 10 12.5 7.5 15C6.5 11 5 8 1 5.5C14 3 22 9 28.5 9.5L29.5 5.5Z"/></g></svg>
+    <svg class="bat bat-2 hidden sm:block" viewBox="0 0 64 32" aria-hidden="true" focusable="false"><g><path d="M32 10L34.5 5.5 35.5 9.5C42 9 50 3 63 5.5C59 8 57.5 11 56.5 15C54 12.5 50 12.5 48 14.5C46.5 16 45.5 18 45 20.5C42.5 18 39.5 18 38 19.5C36.5 21 35 23 34 26L32 24 30 26C29 23 27.5 21 26 19.5C24.5 18 21.5 18 19 20.5C18.5 18 17.5 16 16 14.5C14 12.5 10 12.5 7.5 15C6.5 11 5 8 1 5.5C14 3 22 9 28.5 9.5L29.5 5.5Z"/></g></svg>
+    <h1 class="title font-crypt">
+      <svg class="title-skull" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5c-4.6 0-8 3.2-8 7.6 0 2.6 1.2 4.5 3 5.6V18a1 1 0 0 0 1 1h1v2h2v-2h2v2h2v-2h1a1 1 0 0 0 1-1v-2.3c1.8-1.1 3-3 3-5.6 0-4.4-3.4-7.6-8-7.6z"/><circle cx="9" cy="11" r="1.6" fill="currentColor"/><circle cx="15" cy="11" r="1.6" fill="currentColor"/><path d="M12 13.6l-.9 1.8h1.8z" fill="currentColor"/></svg>
+      <span>Code Necromancer</span>
+      <svg class="title-skull" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5c-4.6 0-8 3.2-8 7.6 0 2.6 1.2 4.5 3 5.6V18a1 1 0 0 0 1 1h1v2h2v-2h2v2h2v-2h1a1 1 0 0 0 1-1v-2.3c1.8-1.1 3-3 3-5.6 0-4.4-3.4-7.6-8-7.6z"/><circle cx="9" cy="11" r="1.6" fill="currentColor"/><circle cx="15" cy="11" r="1.6" fill="currentColor"/><path d="M12 13.6l-.9 1.8h1.8z" fill="currentColor"/></svg>
     </h1>
-    <p class="mt-2 font-serif italic text-ghost-400">
-      Raise the dead code. Bury what should rest. Resurrect what deserves a second life.
+    <p class="tagline">
+      <span class="t-raise">Raise</span> the dead code. <span class="t-bury">Bury</span> what should rest. <span class="t-resurrect">Resurrect</span> what deserves a second life.
     </p>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 pb-16">
+  <main class="relative max-w-6xl mx-auto px-4 pb-10">
 
-    <!-- ===== Error banner container (7.2 / 7.3 fill this) ===== -->
-    <div id="error-banner" class="hidden mb-4 rounded-md border border-red-700 bg-red-950/70 text-red-200 px-4 py-3 flex items-start justify-between gap-4" role="alert">
-      <span id="error-banner-text"></span>
-      <button id="error-banner-dismiss" type="button" class="text-red-300 hover:text-white" aria-label="Dismiss error">&times;</button>
+    <!-- ===== Error banner ===== -->
+    <div id="error-banner" class="hidden mb-5 blood-banner flex items-start justify-between gap-4" role="alert">
+      <div class="flex items-start gap-3 min-w-0">
+        <svg class="w-4 h-4 inline-block shrink-0 mt-0.5 text-rose-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5c-4.6 0-8 3.2-8 7.6 0 2.6 1.2 4.5 3 5.6V18a1 1 0 0 0 1 1h1v2h2v-2h2v2h2v-2h1a1 1 0 0 0 1-1v-2.3c1.8-1.1 3-3 3-5.6 0-4.4-3.4-7.6-8-7.6z"/><circle cx="9" cy="11" r="1.6" fill="currentColor"/><circle cx="15" cy="11" r="1.6" fill="currentColor"/></svg>
+        <span id="error-banner-text"></span>
+      </div>
+      <button id="error-banner-dismiss" type="button" class="icon-btn icon-btn-sm icon-btn-danger" aria-label="Dismiss error"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
 
-    <!-- ===== Editor section ===== -->
-    <section aria-labelledby="editor-heading" class="rounded-lg border border-grave-600 bg-grave-800/80 p-4 sm:p-5 shadow-lg">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-        <h2 id="editor-heading" class="font-serif text-xl text-ghost-300"><svg class="w-4 h-4 inline-block mr-1.5 -mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v12l3-2 3 2 3-2 3 2V9a6 6 0 0 0-6-6z"/><path d="M10 10h.01M14 10h.01"/></svg>The Séance Chamber</h2>
+    <!-- ===== The Séance Chamber (obsidian altar) ===== -->
+    <section aria-labelledby="editor-heading" class="altar p-4 sm:p-6">
+      <svg class="altar-candle altar-candle-left hidden sm:block" viewBox="0 0 22 46" aria-hidden="true" focusable="false">
+        <circle class="candle-halo" cx="11" cy="8" r="11" fill="url(#g-candle-halo)"/>
+        <path class="candle-flame" fill="url(#g-candle-flame)" d="M11 1.5c2.4 2.8 3.4 4.8 3.4 6.6a3.4 3.4 0 0 1-6.8 0c0-1.8 1-3.8 3.4-6.6z"/>
+        <path d="M11 11.5v3" stroke="#2a211a" stroke-width="1.3" stroke-linecap="round"/>
+        <path fill="url(#g-candle-wax)" d="M5.5 16c0-.8.7-1.5 1.5-1.5h8c.8 0 1.5.7 1.5 1.5v30h-11z"/>
+        <path fill="#f3ecdb" opacity=".85" d="M7.2 14.6h3.4v5.6a1.15 1.15 0 0 1-2.3 0v-2.4a1.1 1.1 0 0 0-1.1-1.1z"/>
+      </svg>
+      <svg class="altar-candle altar-candle-right hidden sm:block" viewBox="0 0 22 46" aria-hidden="true" focusable="false">
+        <circle class="candle-halo" cx="11" cy="8" r="11" fill="url(#g-candle-halo)"/>
+        <path class="candle-flame" fill="url(#g-candle-flame)" d="M11 1.5c2.4 2.8 3.4 4.8 3.4 6.6a3.4 3.4 0 0 1-6.8 0c0-1.8 1-3.8 3.4-6.6z"/>
+        <path d="M11 11.5v3" stroke="#2a211a" stroke-width="1.3" stroke-linecap="round"/>
+        <path fill="url(#g-candle-wax)" d="M5.5 16c0-.8.7-1.5 1.5-1.5h8c.8 0 1.5.7 1.5 1.5v30h-11z"/>
+        <path fill="#f3ecdb" opacity=".85" d="M11.6 14.6h3.6v4.2a1.2 1.2 0 0 1-2.4 0v-1.6a1.2 1.2 0 0 0-1.2-1.2z"/>
+      </svg>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h2 id="editor-heading" class="section-title"><svg class="w-4 h-4 inline-block mr-1.5 -mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="flame" d="M12 2.5c1.7 1.9 2.4 3.2 2.4 4.4a2.4 2.4 0 0 1-4.8 0c0-1.2.7-2.5 2.4-4.4z"/><path d="M12 9.3V11"/><path d="M8.5 11h7v8.5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1z"/><path d="M11 13.5V16"/><path d="M6 21.5h12"/></svg>The Séance Chamber</h2>
 
         <!-- File upload -->
         <div class="flex items-center gap-2">
           <input id="file-input" type="file" accept=".py" class="hidden-input" aria-label="Upload a Python file">
-          <label for="file-input" id="file-upload-label"
-                 class="cursor-pointer rounded border border-grave-600 bg-grave-700 hover:bg-grave-600 px-3 py-1.5 text-sm text-ghost-300 transition">
-            <svg class="w-4 h-4 inline-block mr-1.5 -mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 20h14"/></svg>Upload .py
+          <label for="file-input" id="file-upload-label" class="btn btn-ghost cursor-pointer">
+            <svg class="w-4 h-4 inline-block mr-1.5 -mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 20h14"/></svg>Upload .py
           </label>
-          <span id="file-name" class="text-xs text-ghost-400"></span>
+          <span id="file-name" class="text-xs text-ghost-400 font-mono"></span>
         </div>
       </div>
 
       <!-- Sample presets bar -->
-      <div id="preset-bar" class="flex flex-wrap items-center gap-2 mb-3">
-        <span class="text-xs uppercase tracking-widest text-ghost-400 mr-1">Haunted samples:</span>
-        <button id="preset-manor" type="button" data-preset="manor"
-                class="preset-btn rounded-full border border-ember-600 text-ember-400 hover:bg-ember-600 hover:text-grave-900 px-3 py-1 text-sm transition">
-          <svg class="w-4 h-4 inline-block mr-1.5 -mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg>Dead Function Manor
+      <div id="preset-bar" class="flex flex-wrap items-center gap-x-4 gap-y-2 mb-4">
+        <span class="relic-label">Haunted samples</span>
+        <button id="preset-manor" type="button" data-preset="manor" class="preset-btn potion-tag potion-amber">
+          <svg class="w-4 h-4 inline-block mr-1.5 -mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 2.5h5"/><path d="M10.5 2.5V8l-5 8.5a2.5 2.5 0 0 0 2.2 3.8h8.6a2.5 2.5 0 0 0 2.2-3.8l-5-8.5V2.5"/><path d="M7.6 14h8.8"/><circle class="bubble" cx="10.8" cy="17" r=".8" fill="currentColor" stroke="none"/><circle class="bubble bubble-2" cx="13.8" cy="16.4" r=".6" fill="currentColor" stroke="none"/></svg>Dead Function Manor
         </button>
-        <button id="preset-imports" type="button" data-preset="imports"
-                class="preset-btn rounded-full border border-slime-500 text-slime-400 hover:bg-slime-500 hover:text-grave-900 px-3 py-1 text-sm transition">
-          <svg class="w-4 h-4 inline-block mr-1.5 -mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 8-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg>Import Graveyard
+        <button id="preset-imports" type="button" data-preset="imports" class="preset-btn potion-tag potion-emerald">
+          <svg class="w-4 h-4 inline-block mr-1.5 -mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="10.5" r="6.5"/><path d="M8.6 9.4a3.6 3.6 0 0 1 2.8-2.8"/><path d="M8 17.5 6.2 21h11.6L16 17.5"/></svg>Import Graveyard
         </button>
       </div>
 
-      <textarea id="code-editor" class="editor w-full h-56 rounded-md border border-grave-600 bg-grave-900 text-slime-400 p-3 text-sm leading-relaxed font-mono resize-y placeholder-ghost-400/50"
-                spellcheck="false" autocomplete="off" autocapitalize="off"
-                placeholder="# Paste Python code here, upload a .py file, or pick a haunted sample above..."></textarea>
+      <div class="code-well">
+        <div class="code-gutter" aria-hidden="true"><div id="editor-gutter" class="code-gutter-lines">1</div></div>
+        <div id="editor-active-line" class="code-active-line" aria-hidden="true"></div>
+        <textarea id="code-editor" class="editor code-input h-56 resize-y" wrap="off"
+                  spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Python source code"
+                  placeholder="# Paste Python code here, upload a .py file, or pick a haunted sample above..."></textarea>
+      </div>
 
-      <div class="mt-3 flex flex-wrap items-center gap-3">
-        <!-- Analyze button placeholder: wired up in task 7.2 -->
-        <button id="analyze-btn" type="button"
-                class="rounded-md bg-ember-500 hover:bg-ember-400 text-grave-900 font-bold px-5 py-2 transition">
-          <svg class="w-4 h-4 inline-block mr-1.5 -mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Raise the Dead
+      <div class="mt-4 flex flex-wrap items-center gap-4">
+        <button id="analyze-btn" type="button" class="btn btn-raise">
+          <svg class="w-4 h-4 inline-block mr-1.5 -mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0-6 6v12l3-2 3 2 3-2 3 2V9a6 6 0 0 0-6-6z"/><path d="M10 10h.01M14 10h.01"/></svg>Raise the Dead
         </button>
-        <!-- Loading indicator placeholder: toggled in 7.2 / 7.3 -->
-        <div id="loading-indicator" class="hidden items-center gap-2 text-ember-400" role="status" aria-live="polite">
-          <svg class="animate-spin h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <div id="loading-indicator" class="hidden items-center gap-2 summoning" role="status" aria-live="polite">
+          <svg class="animate-spin h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
             <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" class="opacity-25"></circle>
             <path d="M4 12a8 8 0 018-8" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path>
           </svg>
@@ -136,48 +573,184 @@
       </div>
     </section>
 
-    <!-- ===== Graveyard section (7.2 builds tombstone cards into #graveyard-grid) ===== -->
-    <section id="graveyard-section" aria-labelledby="graveyard-heading" class="mt-8">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-        <h2 id="graveyard-heading" class="font-serif text-xl text-ghost-300"><svg class="w-4 h-4 inline-block mr-1.5 -mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V10a6 6 0 0 1 12 0v11M3 21h18M12 9v6M9.5 11.5h5"/></svg>The Graveyard</h2>
-        <div id="graveyard-summary" class="text-sm text-ghost-400"></div>
-        <!-- Action bar placeholder for "Bury Selected" (7.3) -->
+    <!-- ===== The Graveyard (tombstone cards are built into #graveyard-grid) ===== -->
+    <section id="graveyard-section" aria-labelledby="graveyard-heading" class="mt-12">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h2 id="graveyard-heading" class="section-title"><svg class="w-4 h-4 inline-block mr-1.5 -mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 21V10a6 6 0 0 1 12 0v11M3 21h18M12 9v6M9.5 11.5h5"/></svg>The Graveyard</h2>
+        <div id="graveyard-summary" class="graveyard-summary"></div>
         <div id="action-bar" class="flex items-center gap-2"></div>
       </div>
-      <div id="graveyard-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-end">
-        <p id="graveyard-empty" class="col-span-full text-center font-serif italic text-ghost-400 py-10">
-          The graveyard is quiet... load some code and raise the dead.
+      <div id="graveyard-grid" class="graveyard-plot grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12 items-end">
+        <p id="graveyard-empty" class="graveyard-empty col-span-full">
+          <svg class="graveyard-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0-6 6v12l3-2 3 2 3-2 3 2V9a6 6 0 0 0-6-6z"/><path d="M10 10h.01M14 10h.01"/></svg>
+          <span>The graveyard is quiet... load some code and raise the dead.</span>
         </p>
       </div>
-      <div class="ground-line mt-2 rounded" aria-hidden="true"></div>
+      <div class="graveyard-ground" aria-hidden="true"></div>
     </section>
   </main>
 
-  <!-- ===== Detail modal container (7.3 populates) ===== -->
-  <div id="detail-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-labelledby="detail-title">
-    <div id="detail-panel" class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-lg border border-grave-600 bg-grave-800 p-5 shadow-2xl">
-      <div class="flex items-start justify-between gap-3">
-        <h3 id="detail-title" class="font-serif text-xl text-ember-400"></h3>
-        <button id="detail-close" type="button" class="text-ghost-400 hover:text-white text-2xl leading-none" aria-label="Close details">&times;</button>
+  <!-- ===== Detail / Resurrect modal ===== -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-4 necro-backdrop" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div id="detail-panel" class="spectral-panel w-full max-w-4xl max-h-[90vh] overflow-y-auto p-5 sm:p-7">
+      <div class="flex items-start justify-between gap-4">
+        <div class="min-w-0">
+          <p class="modal-eyebrow">Here lies</p>
+          <h3 id="detail-title" class="modal-title"></h3>
+        </div>
+        <button id="detail-close" type="button" class="icon-btn" aria-label="Close details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
-      <div id="detail-body" class="mt-3 text-sm"></div>
+      <div id="detail-body" class="mt-5 text-sm"></div>
     </div>
   </div>
 
-  <footer class="text-center text-xs text-ghost-400 pb-6">
-    <div class="ground-line mb-3" aria-hidden="true"></div>
-    Rest in pieces &middot; Code Necromancer &middot; Kiroween 2026
+  <!-- ===== Footer: graveyard hill silhouette ===== -->
+  <footer class="site-footer">
+    <div class="footer-scene" aria-hidden="true">
+      <svg class="footer-svg" viewBox="0 0 2400 240" preserveAspectRatio="xMidYMax slice" focusable="false">
+        <defs>
+          <pattern id="fence-pickets" x="0" y="118" width="22" height="96" patternUnits="userSpaceOnUse">
+            <path fill="#030407" d="M9.6 13h2.8v83H9.6zM11 1.5l3.6 12.5H7.4z"/>
+          </pattern>
+          <radialGradient id="jack-glow" cx="50%" cy="45%" r="60%">
+            <stop offset="0" stop-color="#ffe08a"/>
+            <stop offset=".55" stop-color="#ff9a1f"/>
+            <stop offset="1" stop-color="#e65c00"/>
+          </radialGradient>
+          <radialGradient id="jack-ground">
+            <stop offset="0" stop-color="#ff7a00" stop-opacity=".35"/>
+            <stop offset="1" stop-color="#ff7a00" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="crypt-light" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#34d399" stop-opacity=".2"/>
+            <stop offset="1" stop-color="#6ee7b7" stop-opacity=".8"/>
+          </linearGradient>
+          <radialGradient id="crypt-spill" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#34d399" stop-opacity=".28"/>
+            <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="soft-glow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="2.5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- back hill, crypt and distant stones -->
+        <path fill="#0b0e17" stroke="rgba(167,139,250,.12)" stroke-width="1.5" d="M0 170C200 142 380 134 560 146S900 130 1100 126S1420 148 1620 146S1960 120 2160 128S2360 146 2400 150V240H0Z"/>
+        <g fill="#0b0e17">
+          <path d="M1604 152V104h112v48z"/>
+          <path d="M1596 106 1660 74l64 32z"/>
+          <path d="M1657 40h6v36h-6zM1648 50h24v6h-24z"/>
+          <path d="M1592 152h136v-7h-136z"/>
+          <path d="M470 154v-26a15 15 0 0 1 30 0v26z"/>
+          <path d="M540 152v-18a10 10 0 0 1 20 0v18z"/>
+          <path d="M603 152v-38h6v38zM594 124h24v6h-24z"/>
+          <path d="M250 162v-20a12 12 0 0 1 24 0v20z"/>
+          <path d="M1830 152v-24a13 13 0 0 1 26 0v24z"/>
+          <path d="M1904 148v-36h5v36zM1896 120h21v5h-21z"/>
+          <path transform="rotate(-9 1990 140)" d="M1975 152v-22a15 15 0 0 1 30 0v22z"/>
+          <path d="M2240 152v-20a11 11 0 0 1 22 0v20z"/>
+        </g>
+        <path class="crypt-door" fill="url(#crypt-light)" filter="url(#soft-glow)" d="M1646 152v-28a14 14 0 0 1 28 0v28z"/>
+        <ellipse fill="url(#crypt-spill)" cx="1660" cy="156" rx="80" ry="12"/>
+
+        <!-- middle ground behind the fence -->
+        <g fill="#07090f">
+          <path d="M1258 198v-60h7v60zM1244 155h35v7h-35z"/>
+          <path d="M1060 198v-32a16 16 0 0 1 32 0v32z"/>
+          <path d="M1370 198v-24a12 12 0 0 1 24 0v24z"/>
+        </g>
+
+        <!-- front hill -->
+        <path fill="#030407" d="M0 198C220 182 420 176 640 186S1000 192 1200 182S1580 186 1780 190S2180 176 2400 188V240H0Z"/>
+
+        <!-- dead tree -->
+        <g fill="none" stroke="#030407" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke-width="18" d="M862 214C866 186 856 160 868 126"/>
+          <path stroke-width="10" d="M864 150C842 138 828 126 812 102"/>
+          <path stroke-width="7" d="M818 110C800 104 788 94 780 78"/>
+          <path stroke-width="4" d="M790 94C778 96 766 92 756 82"/>
+          <path stroke-width="4" d="M812 104C814 88 808 78 800 70"/>
+          <path stroke-width="3" d="M780 80C772 70 772 62 776 54"/>
+          <path stroke-width="9" d="M867 132C884 118 896 104 900 82"/>
+          <path stroke-width="6" d="M898 92C912 86 924 76 932 60"/>
+          <path stroke-width="3.5" d="M926 70C936 70 946 66 954 58"/>
+          <path stroke-width="4" d="M900 84C896 70 898 58 904 48"/>
+          <path stroke-width="6" d="M868 128C866 112 872 98 870 84"/>
+          <path stroke-width="3.5" d="M870 94C860 84 856 74 858 64"/>
+        </g>
+
+        <!-- iron fence -->
+        <rect x="960" y="118" width="520" height="96" fill="url(#fence-pickets)"/>
+        <g fill="#030407">
+          <path d="M960 144h520v4H960zM960 184h520v4H960z"/>
+          <path d="M951 110h13v104h-13zM1476 110h13v104h-13zM1212 104h11v110h-11zM1240 104h11v110h-11z"/>
+          <circle cx="957.5" cy="106" r="7.5"/>
+          <circle cx="1482.5" cy="106" r="7.5"/>
+          <circle cx="1217.5" cy="100" r="6"/>
+          <circle cx="1245.5" cy="100" r="6"/>
+        </g>
+
+        <!-- front stones -->
+        <g fill="#030407">
+          <path d="M330 206v-30a17 17 0 0 1 34 0v30z"/>
+          <path transform="rotate(8 420 190)" d="M404 206v-24a14 14 0 0 1 28 0v24z"/>
+          <path d="M690 200v-44h8v44zM677 168h34v8h-34z"/>
+          <path d="M1010 206v-26a15 15 0 0 1 30 0v26z"/>
+          <path d="M1520 204v-50h8v50zM1505 168h38v8h-38z"/>
+          <path d="M1590 206v-32a18 18 0 0 1 36 0v32z"/>
+          <path transform="rotate(-10 1880 192)" d="M1862 210v-28a16 16 0 0 1 32 0v28z"/>
+          <path d="M2010 208v-24a13 13 0 0 1 26 0v24z"/>
+          <path d="M2150 204v-38h6v38zM2140 176h26v6h-26z"/>
+        </g>
+
+        <!-- jack-o'-lantern -->
+        <ellipse fill="url(#jack-ground)" cx="1130" cy="200" rx="110" ry="18"/>
+        <g transform="translate(1130 182)">
+          <g fill="#030407">
+            <ellipse cx="-13" cy="1" rx="18" ry="19"/>
+            <ellipse cx="13" cy="1" rx="18" ry="19"/>
+            <ellipse cx="0" cy="0" rx="20" ry="21"/>
+            <path d="M-3 -19c0-6 2-10 7-12l3 3c-4 2-5 5-5 9z"/>
+          </g>
+          <g class="jack-face" fill="url(#jack-glow)" filter="url(#soft-glow)">
+            <path d="M-17 -5l7-9 6 9z"/>
+            <path d="M17 -5l-7-9-6 9z"/>
+            <path d="M-3 1l3-5 3 5z"/>
+            <path d="M-19 5C-10 18 10 18 19 5L13 7 10 11 6 8 2 12-2 8-6 12-10 8-13 7z"/>
+          </g>
+        </g>
+
+        <!-- grass tufts -->
+        <g fill="#030407">
+          <path d="M150 200l4-14 3 14 4-18 3 18 4-11 3 11z"/>
+          <path d="M560 192l3-12 3 12 4-15 3 15 3-10 3 10z"/>
+          <path d="M770 196l4-13 3 13 4-16 3 16 3-9 3 9z"/>
+          <path d="M1290 190l3-12 3 12 4-15 3 15 3-9 3 9z"/>
+          <path d="M1700 196l4-13 3 13 4-17 3 17 3-10 3 10z"/>
+          <path d="M2080 190l3-12 3 12 4-15 3 15 3-9 3 9z"/>
+          <path d="M2300 194l4-12 3 12 4-15 3 15 3-9 3 9z"/>
+        </g>
+      </svg>
+    </div>
+    <p class="footer-text">Rest in pieces &middot; Code Necromancer &middot; Kiroween 2026</p>
   </footer>
+
+  <!-- ===== Fog drifting in front of the page (very faint) ===== -->
+  <div class="fog fog-front" aria-hidden="true">
+    <div class="fog-layer fog-layer-front"></div>
+  </div>
 
   <script>
     "use strict";
 
-    // ===== In-browser state (extended by tasks 7.2 / 7.3) =====
+    // ===== In-browser state =====
     const state = {
       currentCode: "",
       issues: [],
       selectedIds: new Set(),
       resurrectionCache: new Map(),
+      buriedIds: new Set(), // issues buried since the last analysis
     };
 
     // ===== Sample presets (built as line arrays to stay valid Python) =====
@@ -238,8 +811,32 @@
     // ===== DOM references =====
     const $ = (id) => document.getElementById(id);
     const editor = $("code-editor");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    // ===== Error banner helpers (reused by 7.2 / 7.3) =====
+    // ===== Inline SVG icons (static markup, no user data) =====
+    const ICON_PATHS = {
+      bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+      shovel: '<path d="M15.5 3.5l5 5M18 6l-7.6 7.6"/><path d="M8.2 11.4 12.6 15.8 9.8 18.6 5.8 18.2 5.4 14.2z"/>',
+      coffin: '<path d="M9 2.5h6l3.5 5-3 14h-7l-3-14z"/><path d="M12 7.5v7M9.5 10h5"/>',
+      download: '<path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/>',
+      copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
+      check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+      ghost: '<path d="M12 3a6 6 0 0 0-6 6v12l3-2 3 2 3-2 3 2V9a6 6 0 0 0-6-6z"/><path d="M10 10h.01M14 10h.01"/>',
+      tombstone: '<path d="M6 21V10a6 6 0 0 1 12 0v11M3 21h18M12 9v6M9.5 11.5h5"/>',
+    };
+    const ICON_CLASS = "w-4 h-4 inline-block mr-1.5 -mt-0.5";
+    function icon(name, cls) {
+      return '<svg class="' + (cls || ICON_CLASS) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICON_PATHS[name] + "</svg>";
+    }
+    const ICONS = {
+      bury: icon("shovel"),
+      forever: icon("coffin"),
+      download: icon("download", "w-4 h-4 inline-block trail"),
+      resurrect: icon("bolt"),
+    };
+
+    // ===== Error banner helpers =====
     function showError(message) {
       $("error-banner-text").textContent = message;
       $("error-banner").classList.remove("hidden");
@@ -261,20 +858,55 @@
       $("analyze-btn").classList.toggle("cursor-not-allowed", isLoading);
     }
 
-    // ===== Inline SVG icons (static markup, no user data) =====
-    const ICONS = {
-      bury: "<svg class=\"w-4 h-4 inline-block mr-1.5 -mt-0.5\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12m0 0-4-4m4 4 4-4M5 21h14\"/></svg>",
-      resurrect: "<svg class=\"w-4 h-4 inline-block mr-1.5 -mt-0.5\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-3-6.7M21 4v5h-5\"/></svg>"
-    };
+    // ===== Editor gutter: line numbers and active-line highlight =====
+    const EDITOR_LINE_HEIGHT = 22; // px, matches .code-input / .code-gutter-lines
+    const EDITOR_PAD_TOP = 12;     // px, matches the textarea's top padding
+    const gutterLines = $("editor-gutter");
+    const activeLine = $("editor-active-line");
+    let gutterCount = 0;
+    let activeIndex = 0;
+
+    function countNewlines(text) {
+      let n = 0;
+      for (let i = text.indexOf("\n"); i !== -1; i = text.indexOf("\n", i + 1)) n++;
+      return n;
+    }
+    function positionActiveLine() {
+      activeLine.style.transform = "translateY(" + (EDITOR_PAD_TOP + activeIndex * EDITOR_LINE_HEIGHT - editor.scrollTop) + "px)";
+    }
+    function syncEditorScroll() {
+      gutterLines.style.transform = "translateY(" + (-editor.scrollTop) + "px)";
+      positionActiveLine();
+    }
+    function updateActiveLine() {
+      activeIndex = countNewlines(editor.value.slice(0, editor.selectionStart));
+      positionActiveLine();
+    }
+    function refreshGutter() {
+      const count = countNewlines(editor.value) + 1;
+      if (count !== gutterCount) {
+        gutterCount = count;
+        const numbers = new Array(count);
+        for (let n = 0; n < count; n++) numbers[n] = n + 1;
+        gutterLines.textContent = numbers.join("\n");
+      }
+      syncEditorScroll();
+      updateActiveLine();
+    }
+    editor.addEventListener("input", refreshGutter);
+    editor.addEventListener("scroll", syncEditorScroll);
+    ["keyup", "click", "focus"].forEach((type) => editor.addEventListener(type, updateActiveLine));
+    refreshGutter();
 
     // ===== Graveyard rendering =====
     const TYPE_META = {
-      unused_function: { label: "Unused Function", cls: "bg-ember-600/30 text-ember-400 border-ember-600" },
-      unused_import: { label: "Unused Import", cls: "bg-slime-500/20 text-slime-400 border-slime-500" },
-      unreachable_code: { label: "Unreachable Code", cls: "bg-purple-900/40 text-purple-300 border-purple-500" },
+      unused_function: { label: "Unused Function", cls: "badge-function", epitaph: "Never called" },
+      unused_import: { label: "Unused Import", cls: "badge-import", epitaph: "Imported, never used" },
+      unreachable_code: { label: "Unreachable Code", cls: "badge-unreachable", epitaph: "Never reached" },
     };
-    const TOMBSTONE_BASE_HEIGHT = 120; // px for a 1-line issue
-    const TOMBSTONE_PER_LINE = 12;     // px added per additional line
+    const UNKNOWN_META = { cls: "badge-unknown", epitaph: "Dead code" };
+    const TOMBSTONE_BASE_HEIGHT = 212; // px for a 1-line issue
+    const TOMBSTONE_PER_LINE = 20;     // px added per additional line
     const TOMBSTONE_MAX_HEIGHT = 420;  // cap
 
     function tombstoneHeight(lineCount) {
@@ -282,48 +914,60 @@
       return Math.min(TOMBSTONE_MAX_HEIGHT, TOMBSTONE_BASE_HEIGHT + (n - 1) * TOMBSTONE_PER_LINE);
     }
 
+    function metaFor(issue) {
+      return TYPE_META[issue.type] || Object.assign({ label: String(issue.type) }, UNKNOWN_META);
+    }
+
+    function lineRangeText(issue) {
+      const start = issue.start_line, end = issue.end_line;
+      return (start === end ? "Line " + start : "Lines " + start + "\u2013" + end) +
+        " \u00b7 " + issue.line_count + (issue.line_count === 1 ? " line" : " lines");
+    }
+
     function createTombstone(issue) {
+      const meta = metaFor(issue);
       const card = document.createElement("div");
-      card.className = "tombstone relative flex flex-col justify-between gap-2 border border-grave-600 " +
-        "bg-gradient-to-b from-grave-600 to-grave-700 px-4 pt-6 pb-4 shadow-lg " +
-        "hover:border-ember-500 transition";
-      card.style.borderRadius = "9999px 9999px 6px 6px / 64px 64px 6px 6px";
+      card.className = "tombstone";
       card.style.minHeight = tombstoneHeight(issue.line_count) + "px";
       card.dataset.issueId = issue.id;
-
-      const meta = TYPE_META[issue.type] || { label: String(issue.type), cls: "bg-grave-700 text-ghost-300 border-grave-600" };
+      card.dataset.type = issue.type;
 
       const header = document.createElement("div");
-      header.className = "text-center";
-
+      header.className = "tombstone-head";
+      const rip = document.createElement("div");
+      rip.className = "tombstone-rip";
+      rip.setAttribute("aria-hidden", "true");
+      rip.textContent = "R.I.P.";
       const badge = document.createElement("span");
-      badge.className = "type-badge inline-block rounded-full border px-2 py-0.5 text-xs " + meta.cls;
+      badge.className = "type-badge " + meta.cls;
       badge.textContent = meta.label;
-
       const name = document.createElement("div");
-      name.className = "tombstone-name mt-2 font-serif text-lg text-ghost-300 break-all";
+      name.className = "tombstone-name";
       name.textContent = issue.name;
+      const epitaph = document.createElement("div");
+      epitaph.className = "tombstone-epitaph";
+      epitaph.setAttribute("aria-hidden", "true");
+      epitaph.textContent = meta.epitaph;
+      header.append(rip, badge, name, epitaph);
 
-      header.appendChild(badge);
-      header.appendChild(name);
-
+      const base = document.createElement("div");
+      base.className = "tombstone-base";
       const footer = document.createElement("div");
-      footer.className = "tombstone-lines text-center text-xs text-ghost-400";
-      const start = issue.start_line, end = issue.end_line;
-      footer.textContent = (start === end ? "Line " + start : "Lines " + start + "\u2013" + end) +
-        " \u00b7 " + issue.line_count + (issue.line_count === 1 ? " line" : " lines");
+      footer.className = "tombstone-lines";
+      footer.textContent = lineRangeText(issue);
 
       // Bury checkbox (clicks must not open the detail modal)
       const toggle = document.createElement("label");
-      toggle.className = "bury-toggle absolute top-3 left-4 flex items-center gap-1 text-xs text-ghost-400 cursor-pointer";
+      toggle.className = "bury-toggle";
       const cb = document.createElement("input");
       cb.type = "checkbox";
-      cb.className = "bury-checkbox accent-orange-500";
+      cb.className = "bury-checkbox";
       cb.checked = state.selectedIds.has(issue.id);
       cb.setAttribute("aria-label", "Select " + issue.name + " for burial");
       const cbText = document.createElement("span");
       cbText.textContent = "Bury";
       toggle.appendChild(cb);
+      toggle.insertAdjacentHTML("beforeend", icon("shovel", "bury-toggle-icon"));
       toggle.appendChild(cbText);
       toggle.addEventListener("click", (e) => e.stopPropagation());
       cb.addEventListener("change", () => {
@@ -331,13 +975,12 @@
         else state.selectedIds.delete(issue.id);
         renderActionBar();
       });
+      base.append(footer, toggle);
 
-      card.appendChild(toggle);
-      card.appendChild(header);
-      card.appendChild(footer);
-
+      card.append(header, base);
       card.tabIndex = 0;
       card.setAttribute("role", "button");
+      card.setAttribute("aria-label", "Inspect " + issue.name + " (" + meta.label + ", " + lineRangeText(issue) + ")");
       card.classList.add("cursor-pointer");
       card.addEventListener("click", () => openDetail(issue));
       card.addEventListener("keydown", (e) => {
@@ -349,6 +992,17 @@
       return card;
     }
 
+    function emptyGraveyard(message) {
+      const p = document.createElement("p");
+      p.id = "graveyard-empty";
+      p.className = "graveyard-empty col-span-full";
+      p.innerHTML = icon("ghost", "graveyard-empty-icon");
+      const text = document.createElement("span");
+      text.textContent = message;
+      p.appendChild(text);
+      return p;
+    }
+
     // ===== Action bar: "Bury Selected" =====
     function renderActionBar() {
       const bar = $("action-bar");
@@ -358,9 +1012,8 @@
       const btn = document.createElement("button");
       btn.id = "bury-selected-btn";
       btn.type = "button";
-      btn.className = "rounded-md bg-grave-600 hover:bg-ember-600 text-ghost-300 hover:text-grave-900 " +
-        "font-bold px-4 py-1.5 text-sm transition disabled:opacity-50 disabled:cursor-not-allowed";
-      btn.innerHTML = ICONS.bury + "Bury Selected (" + Number(n) + ")";
+      btn.className = "btn btn-bury btn-sm";
+      btn.innerHTML = ICONS.bury + "Bury Selected (" + Number(n) + ")" + ICONS.download;
       btn.disabled = n === 0;
       btn.addEventListener("click", () => bury(Array.from(state.selectedIds)));
       bar.appendChild(btn);
@@ -371,10 +1024,12 @@
       hideError();
       setLoading(true, "Burying the dead...");
       try {
+        // Earlier burials stay buried: each download removes every grave dug since the last analysis.
+        const issueIds = Array.from(new Set([...state.buriedIds, ...ids]));
         const resp = await fetch("/api/bury", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ code: state.currentCode, issue_ids: ids }),
+          body: JSON.stringify({ code: state.currentCode, issue_ids: issueIds }),
         });
         let data = null;
         try { data = await resp.json(); } catch (_) { /* non-JSON body */ }
@@ -387,6 +1042,7 @@
           return;
         }
         downloadPython(data.cleaned_code, "buried.py");
+        layToRest(ids);
       } catch (err) {
         showError("Could not reach the server: " + err.message);
       } finally {
@@ -407,33 +1063,215 @@
       setTimeout(() => URL.revokeObjectURL(url), 0);
     }
 
+    // ===== Burial animation: tombstones fade and sink, the rest close ranks =====
+    function layToRest(ids) {
+      const gone = new Set(ids);
+      ids.forEach((id) => { state.buriedIds.add(id); state.selectedIds.delete(id); });
+      state.issues = state.issues.filter((issue) => !gone.has(issue.id));
+      if (openIssue && gone.has(openIssue.id)) closeDetail();
+      renderActionBar();
+      renderSummary({
+        total_issues: state.issues.length,
+        total_dead_lines: state.issues.reduce((sum, issue) => sum + (Number(issue.line_count) || 0), 0),
+      });
+
+      const grid = $("graveyard-grid");
+      const cards = Array.from(grid.querySelectorAll(".tombstone"));
+      const sinking = cards.filter((card) => gone.has(card.dataset.issueId));
+      const staying = cards.filter((card) => !gone.has(card.dataset.issueId));
+
+      const settle = () => {
+        const before = new Map(staying.map((card) => [card, card.getBoundingClientRect()]));
+        sinking.forEach((card) => card.remove());
+        if (state.issues.length === 0) {
+          grid.replaceChildren(emptyGraveyard("Every soul has been laid to rest. Your code is clean."));
+          return;
+        }
+        if (reduceMotion.matches) return;
+        staying.forEach((card) => {
+          const a = before.get(card), b = card.getBoundingClientRect();
+          const dx = a.left - b.left, dy = a.top - b.top;
+          if (dx || dy) {
+            card.animate(
+              [{ transform: "translate(" + dx + "px, " + dy + "px)" }, { transform: "translate(0, 0)" }],
+              { duration: 450, easing: "cubic-bezier(.2, .8, .2, 1)" }
+            );
+          }
+        });
+      };
+
+      if (!sinking.length || reduceMotion.matches) { settle(); return; }
+      let pending = sinking.length;
+      sinking.forEach((card, index) => {
+        let done = false;
+        const finish = () => { if (!done) { done = true; if (--pending === 0) settle(); } };
+        card.style.animationDelay = index * 110 + "ms";
+        card.classList.add("is-buried");
+        card.setAttribute("aria-hidden", "true");
+        card.tabIndex = -1;
+        const box = card.querySelector(".bury-checkbox");
+        if (box) box.disabled = true;
+        card.addEventListener("animationend", (e) => { if (e.target === card && e.animationName === "grave-sink") finish(); });
+        setTimeout(finish, 1500 + index * 110); // fallback if animationend never fires
+      });
+    }
+
     // ===== Detail modal =====
     let openIssue = null;
 
-    function addCodeBlock(parent, label, text) {
-      const h = document.createElement("div");
-      h.className = "mt-3 mb-1 text-xs uppercase tracking-widest text-ghost-400";
-      h.textContent = label;
-      const pre = document.createElement("pre");
-      pre.className = "overflow-x-auto rounded border border-grave-600 bg-grave-900 p-3 text-xs text-slime-400 whitespace-pre";
-      const code = document.createElement("code");
-      code.textContent = text;
-      pre.appendChild(code);
-      parent.appendChild(h);
-      parent.appendChild(pre);
+    function splitLines(text) {
+      return String(text).replace(/\r\n?/g, "\n").replace(/\n$/, "").split("\n");
     }
 
-    function renderResurrection(container, result) {
+    // Line-level LCS diff. Returns which lines of `a` and `b` are unchanged, or null when too large to diff.
+    function diffKeep(a, b) {
+      const n = a.length, m = b.length;
+      if (n * m > 160000) return null;
+      const A = a.map((s) => s.replace(/\s+$/, "")), B = b.map((s) => s.replace(/\s+$/, ""));
+      const dp = [];
+      for (let i = 0; i <= n; i++) dp.push(new Uint16Array(m + 1));
+      for (let i = n - 1; i >= 0; i--) {
+        for (let j = m - 1; j >= 0; j--) {
+          dp[i][j] = A[i] === B[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+        }
+      }
+      const keepA = new Array(n).fill(false), keepB = new Array(m).fill(false);
+      let i = 0, j = 0;
+      while (i < n && j < m) {
+        if (A[i] === B[j]) { keepA[i] = true; keepB[j] = true; i++; j++; }
+        else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
+        else j++;
+      }
+      return { keepA, keepB };
+    }
+
+    // A titled code pane with line numbers; `keep` marks unchanged lines (null = no diff colouring).
+    function codePane(opts) {
+      const pane = document.createElement("div");
+      pane.className = "code-pane code-pane-" + opts.tone;
+      const head = document.createElement("div");
+      head.className = "code-pane-head";
+      const title = document.createElement("span");
+      title.innerHTML = icon(opts.iconName, "w-3.5 h-3.5 inline-block mr-1.5 -mt-0.5");
+      title.appendChild(document.createTextNode(opts.title));
+      head.appendChild(title);
+      if (opts.meta) {
+        const meta = document.createElement("span");
+        meta.className = "code-pane-meta";
+        meta.textContent = opts.meta;
+        head.appendChild(meta);
+      }
+      const pre = document.createElement("pre");
+      pre.className = "diff-code";
+      const lines = document.createElement("div");
+      lines.className = "diff-lines";
+      opts.lines.forEach((text, idx) => {
+        const changed = opts.keep ? !opts.keep[idx] : false;
+        const row = document.createElement("div");
+        row.className = "diff-row" + (changed ? (opts.tone === "old" ? " diff-del" : " diff-add") : "");
+        const ln = document.createElement("span");
+        ln.className = "diff-ln";
+        ln.textContent = String(opts.startNo + idx);
+        const sign = document.createElement("span");
+        sign.className = "diff-sign";
+        sign.textContent = changed ? (opts.tone === "old" ? "-" : "+") : "";
+        const code = document.createElement("span");
+        code.className = "diff-text";
+        code.textContent = text;
+        row.append(ln, sign, code);
+        lines.appendChild(row);
+      });
+      pre.appendChild(lines);
+      pane.append(head, pre);
+      return pane;
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(text); return true; } catch (_) { /* fall back below */ }
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "0";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function renderResurrection(container, result, issue) {
       container.replaceChildren();
-      const h = document.createElement("div");
-      h.className = "mt-3 mb-1 text-xs uppercase tracking-widest text-ghost-400";
-      h.textContent = "Explanation";
+      const subject = issue || openIssue;
+      const wrap = document.createElement("div");
+      wrap.className = "resurrection";
+
+      const head = document.createElement("div");
+      head.className = "res-head";
+      const title = document.createElement("h4");
+      title.className = "res-title";
+      title.innerHTML = icon("bolt", "w-4 h-4 inline-block mr-2");
+      title.appendChild(document.createTextNode("Resurrected"));
+      const copyBtn = document.createElement("button");
+      copyBtn.id = "copy-resurrected-btn";
+      copyBtn.type = "button";
+      copyBtn.className = "btn btn-copy btn-sm";
+      const setCopyLabel = (iconName, text) => {
+        copyBtn.innerHTML = icon(iconName);
+        copyBtn.appendChild(document.createTextNode(text));
+      };
+      setCopyLabel("copy", "Copy Resurrected Code");
+      let resetTimer = null;
+      copyBtn.addEventListener("click", async () => {
+        const ok = await copyText(result.refactored_code);
+        copyBtn.focus();
+        copyBtn.classList.toggle("is-copied", ok);
+        setCopyLabel(ok ? "check" : "copy", ok ? "Copied!" : "Copy failed");
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          copyBtn.classList.remove("is-copied");
+          setCopyLabel("copy", "Copy Resurrected Code");
+        }, 1800);
+      });
+      head.append(title, copyBtn);
+
+      const note = document.createElement("div");
+      note.className = "spirit-note";
+      note.innerHTML = icon("ghost", "w-5 h-5 shrink-0 mt-0.5 text-teal-300");
+      const noteBody = document.createElement("div");
+      const label = document.createElement("div");
+      label.className = "spirit-note-label";
+      label.textContent = "Explanation";
       const p = document.createElement("p");
-      p.className = "text-ghost-300 whitespace-pre-wrap";
+      p.className = "whitespace-pre-wrap";
       p.textContent = result.explanation;
-      container.appendChild(h);
-      container.appendChild(p);
-      addCodeBlock(container, "Refactored code", result.refactored_code);
+      noteBody.append(label, p);
+      note.appendChild(noteBody);
+
+      const oldLines = splitLines(subject ? subject.snippet : "");
+      const newLines = splitLines(result.refactored_code);
+      const diff = diffKeep(oldLines, newLines);
+      const removed = diff ? diff.keepA.filter((k) => !k).length : oldLines.length;
+      const added = diff ? diff.keepB.filter((k) => !k).length : newLines.length;
+      const panes = document.createElement("div");
+      panes.className = "diff-grid";
+      panes.append(
+        codePane({ title: "Buried", iconName: "coffin", tone: "old", lines: oldLines, keep: diff && diff.keepA,
+          startNo: (subject && Number(subject.start_line)) || 1, meta: "-" + removed }),
+        codePane({ title: "Resurrected", iconName: "bolt", tone: "new", lines: newLines, keep: diff && diff.keepB,
+          startNo: 1, meta: "+" + added })
+      );
+
+      wrap.append(head, note, panes);
+      container.appendChild(wrap);
+      // The diff already shows the original snippet, so hide the standalone copy.
+      const remains = document.querySelector("#detail-body .remains");
+      if (remains) remains.hidden = true;
     }
 
     function openDetail(issue) {
@@ -442,49 +1280,58 @@
       const body = $("detail-body");
       body.replaceChildren();
 
-      const meta = TYPE_META[issue.type];
+      const meta = metaFor(issue);
+      const badge = document.createElement("span");
+      badge.className = "type-badge " + meta.cls;
+      badge.textContent = meta.label;
       const info = document.createElement("dl");
-      info.className = "grid grid-cols-[auto_1fr] gap-x-3 gap-y-1";
+      info.className = "meta-grid";
       [
-        ["Type", meta ? meta.label : String(issue.type)],
+        ["Type", badge],
         ["Name", issue.name],
         ["Start line", issue.start_line],
         ["End line", issue.end_line],
       ].forEach(([k, v]) => {
+        const cell = document.createElement("div");
+        cell.className = "meta-cell";
         const dt = document.createElement("dt");
-        dt.className = "text-ghost-400";
         dt.textContent = k;
         const dd = document.createElement("dd");
-        dd.className = "text-ghost-300 break-all";
-        dd.textContent = String(v);
-        info.appendChild(dt);
-        info.appendChild(dd);
+        if (v instanceof Node) dd.appendChild(v);
+        else dd.textContent = String(v);
+        cell.append(dt, dd);
+        info.appendChild(cell);
       });
       body.appendChild(info);
-      addCodeBlock(body, "Snippet", issue.snippet);
+
+      const remains = codePane({ title: "The Remains", iconName: "tombstone", tone: "plain", lines: splitLines(issue.snippet),
+        keep: null, startNo: Number(issue.start_line) || 1, meta: lineRangeText(issue) });
+      remains.classList.add("remains", "mt-4");
+      body.appendChild(remains);
 
       const actions = document.createElement("div");
-      actions.className = "mt-4 flex flex-wrap gap-2";
+      actions.className = "mt-5 flex flex-wrap gap-3";
       const resBtn = document.createElement("button");
       resBtn.id = "resurrect-btn";
       resBtn.type = "button";
-      resBtn.className = "rounded-md bg-ember-500 hover:bg-ember-400 text-grave-900 font-bold px-4 py-1.5 text-sm transition disabled:opacity-50";
+      resBtn.className = "btn btn-resurrect";
       resBtn.innerHTML = ICONS.resurrect + "Resurrect";
       const buryBtn = document.createElement("button");
       buryBtn.id = "bury-forever-btn";
       buryBtn.type = "button";
-      buryBtn.className = "rounded-md border border-grave-600 bg-grave-700 hover:bg-grave-600 text-ghost-300 px-4 py-1.5 text-sm transition";
-      buryBtn.innerHTML = ICONS.bury + "Bury Forever";
+      buryBtn.className = "btn btn-bury";
+      buryBtn.innerHTML = ICONS.forever + "Bury Forever" + ICONS.download;
       actions.appendChild(resBtn);
       actions.appendChild(buryBtn);
       body.appendChild(actions);
 
       const result = document.createElement("div");
       result.id = "resurrection-result";
+      result.setAttribute("aria-live", "polite");
       body.appendChild(result);
 
       const cached = state.resurrectionCache.get(resurrectKey(issue));
-      if (cached) renderResurrection(result, cached);
+      if (cached) renderResurrection(result, cached, issue);
 
       resBtn.addEventListener("click", () => resurrect(issue, resBtn, result));
       buryBtn.addEventListener("click", () => bury([issue.id]));
@@ -492,6 +1339,7 @@
       const modal = $("detail-modal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
+      $("detail-panel").scrollTop = 0;
       $("detail-close").focus();
     }
 
@@ -516,7 +1364,7 @@
     async function resurrect(issue, btn, container) {
       const key = resurrectKey(issue);
       const cached = state.resurrectionCache.get(key);
-      if (cached) { renderResurrection(container, cached); return; }
+      if (cached) { renderResurrection(container, cached, issue); return; }
       hideError();
       btn.disabled = true;
       setLoading(true, "Resurrecting...");
@@ -538,7 +1386,7 @@
         }
         const result = { explanation: data.explanation, refactored_code: data.refactored_code };
         state.resurrectionCache.set(key, result);
-        if (openIssue === issue && container.isConnected) renderResurrection(container, result);
+        if (openIssue === issue && container.isConnected) renderResurrection(container, result, issue);
       } catch (err) {
         showError("Could not reach the server: " + err.message);
       } finally {
@@ -551,20 +1399,22 @@
       const grid = $("graveyard-grid");
       grid.replaceChildren();
       if (state.issues.length === 0) {
-        const p = document.createElement("p");
-        p.id = "graveyard-empty";
-        p.className = "col-span-full text-center font-serif italic text-ghost-400 py-10";
-        p.textContent = "No dead code found. The graveyard is empty... for now.";
-        grid.appendChild(p);
+        grid.appendChild(emptyGraveyard("No dead code found. The graveyard is empty... for now."));
         return;
       }
-      state.issues.forEach((issue) => grid.appendChild(createTombstone(issue)));
+      state.issues.forEach((issue, index) => {
+        const card = createTombstone(issue);
+        card.style.animationDelay = Math.min(index, 12) * 70 + "ms";
+        grid.appendChild(card);
+      });
     }
 
     function renderSummary(summary) {
       const el = $("graveyard-summary");
       if (!summary) { el.textContent = ""; return; }
-      el.textContent = summary.total_issues + " issue(s) \u00b7 " + summary.total_dead_lines + " dead line(s)";
+      let text = summary.total_issues + " issue(s) \u00b7 " + summary.total_dead_lines + " dead line(s)";
+      if (state.buriedIds.size) text += " \u00b7 " + state.buriedIds.size + " buried";
+      el.textContent = text;
     }
 
     // ===== Analyze flow =====
@@ -587,6 +1437,7 @@
         state.currentCode = code;
         state.issues = Array.isArray(data.issues) ? data.issues : [];
         state.selectedIds.clear();
+        state.buriedIds.clear();
         closeDetail();
         renderGraveyard();
         renderActionBar();
@@ -607,6 +1458,7 @@
         editor.value = code;
         $("file-name").textContent = "";
         hideError();
+        refreshGutter();
       });
     });
 
@@ -619,6 +1471,7 @@
         editor.value = String(reader.result);
         $("file-name").textContent = file.name;
         hideError();
+        refreshGutter();
       };
       reader.onerror = () => showError("Could not read the file: " + file.name);
       reader.readAsText(file);
