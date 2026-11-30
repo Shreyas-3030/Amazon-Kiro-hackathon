@@ -1,27 +1,40 @@
-# Amazon Kiro Hackathon - Code Necromancer
+# Code Necromancer
 
-> **Work in progress.** This README is a temporary placeholder and will be rewritten.
+> Raise the dead code. Bury what should rest. Resurrect what deserves a second life.
 
-Code Necromancer is a Halloween-themed web app (Kiroween 2026 Costume Contest) that finds dead Python code and shows each piece as a tombstone in a graveyard.
+A Halloween-themed web app that finds dead Python code and lays each piece to rest in a graveyard of tombstones.
 
-## What it does
+**Kiroween 2026 categories:** Costume Contest, Best Student Project
 
-1. Paste Python code or upload a `.py` file.
-2. The backend analyzes it with Python's `ast` module and finds:
-   - unused functions
-   - unused imports
-   - unreachable code (after `return`, `raise`, `break`, `continue`)
-3. Each dead block becomes a tombstone, scaled by its line count.
-4. For each tombstone you can:
-   - **Bury Forever:** strip the dead code and download a clean `.py` file.
-   - **Resurrect:** get an explanation and a refactored snippet. It uses Google Gemini when `GEMINI_API_KEY` is set, and a rule-based fallback otherwise.
+## Features
 
-## Tech stack
+- **Dead code detection.** Python's `ast` module finds unused imports, unused functions, and unreachable code (statements after `return`, `raise`, `break` or `continue`).
+- **The Graveyard.** Every finding becomes a tombstone card, sized in proportion to the number of lines it covers.
+- **Bury Forever.** Remove the selected dead code cleanly and download the result as a clean `.py` file.
+- **Resurrect.** Get an explanation and a refactored version of a dead snippet from the Google Gemini API. A rule-based fallback keeps this working offline or without an API key.
+- **Haunted Sample Code.** One-click presets let you try the graveyard without typing anything. You can also paste code or upload a `.py` file.
 
-- Python 3.10+, Flask
-- `ast` standard library for analysis
-- Google Gemini (`google-genai`) with an offline fallback
-- Tailwind CSS (CDN) and vanilla JavaScript for the frontend
+## Local Setup
+
+```bash
+git clone https://github.com/Shreyas-3030/code-necromancer.git
+cd code-necromancer
+
+python -m venv venv
+source venv/bin/activate
+
+pip install -r requirements.txt
+
+export GEMINI_API_KEY="your_api_key_here"
+
+python app.py
+```
+
+Then open http://127.0.0.1:5000/ in your browser.
+
+`GEMINI_API_KEY` is optional. Without it, Resurrect uses the offline rule-based fallback. Never commit your key or a `.env` file.
+
+Run the tests with `pytest -v`.
 
 ## API
 
@@ -32,22 +45,12 @@ Code Necromancer is a Halloween-themed web app (Kiroween 2026 Costume Contest) t
 | POST | `/api/bury` | Remove selected issues: `{ "code": "...", "issue_ids": [...] }` |
 | POST | `/api/resurrect` | Explain and refactor: `{ "snippet": "...", "type": "..." }` |
 
-## Progress
+## Built with Kiro
 
-- [x] Analyzer (unused functions, imports, unreachable code)
-- [x] Burial engine
-- [x] Resurrection engine (Gemini + fallback)
-- [x] Flask routes and error handling
-- [ ] Frontend graveyard UI (`templates/index.html`)
-- [ ] Haunted sample code presets
+- **`.kiro/steering/`** holds `product.md` and `tech.md`. They set the product vision, the stack, the API contract, and the UI rules that Kiro followed throughout.
+- **`.kiro/specs/code-necromancer/`** holds the requirements, design, and task list. Kiro implemented the project task by task from these files.
+- **`.kiro/hooks/python-save.json`** is a hook that runs `pytest -q` whenever a Python file is saved, so regressions show up right away.
 
-## Run locally
+## Tech Stack
 
-```bash
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-python app.py
-```
-
-Optional: set `GEMINI_API_KEY` in your environment to enable AI resurrection.
+Python 3.10+, Flask, the standard-library `ast` module, Google Gemini (`google-genai`), Tailwind CSS (CDN), and vanilla JavaScript.
