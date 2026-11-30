@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Necromancer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            crypt: ['"Creepster"', '"Georgia"', 'serif'],
+            serif: ['Georgia', '"Times New Roman"', 'serif'],
+          },
+          colors: {
+            grave: { 900: '#0a0b10', 800: '#12141c', 700: '#1b1e29', 600: '#272b3a' },
+            ember: { 400: '#ff9a3c', 500: '#ff7a00', 600: '#d96200' },
+            ghost: { 300: '#c9d1e0', 400: '#9aa3b8' },
+            slime: { 400: '#7CFC8A', 500: '#4ade80' },
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(255,122,0,0.14), transparent 55%),
+        radial-gradient(ellipse at 50% 120%, rgba(74,222,128,0.07), transparent 50%),
+        #0a0b10;
+      min-height: 100vh;
+    }
+    .moon {
+      width: 72px; height: 72px; border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #fff7d6, #f3d98b 60%, #c9a94f);
+      box-shadow: 0 0 40px 10px rgba(243,217,139,0.35);
+    }
+    /* Tombstone silhouette: rounded top, flat bottom */
+    .tombstone-deco {
+      width: 34px; height: 46px;
+      background: linear-gradient(180deg, #3a3f55, #272b3a);
+      border-radius: 17px 17px 3px 3px;
+      border: 1px solid #4a5068;
+      position: relative;
+    }
+    .tombstone-deco::after {
+      content: "RIP"; position: absolute; inset: 8px 0 auto 0;
+      text-align: center; font: 700 9px Georgia, serif; color: #8a92a8; letter-spacing: 1px;
+    }
+    .glow-title { text-shadow: 0 0 12px rgba(255,122,0,0.55), 0 0 30px rgba(255,122,0,0.25); }
+    .ground-line {
+      height: 6px;
+      background: repeating-linear-gradient(90deg, #1b1e29 0 14px, #12141c 14px 22px);
+    }
+    textarea.editor { tab-size: 4; }
+    textarea.editor:focus { box-shadow: 0 0 0 2px rgba(255,122,0,0.45); outline: none; }
+    .hidden-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+  </style>
+</head>
+<body class="text-ghost-300 font-mono antialiased">
+
+  <!-- ===== Header ===== -->
+  <header class="relative pt-8 pb-6 text-center overflow-hidden">
+    <div class="absolute right-6 top-4 moon hidden sm:block" aria-hidden="true"></div>
+    <div class="flex items-end justify-center gap-3 mb-3" aria-hidden="true">
+      <div class="tombstone-deco" style="transform: scale(0.8);"></div>
+      <div class="tombstone-deco" style="transform: scale(1.2);"></div>
+      <div class="tombstone-deco" style="transform: scale(0.9);"></div>
+    </div>
+    <h1 class="font-crypt text-5xl sm:text-6xl text-ember-400 glow-title tracking-wide">
+      &#9760; Code Necromancer &#9760;
+    </h1>
+    <p class="mt-2 font-serif italic text-ghost-400">
+      Raise the dead code. Bury what should rest. Resurrect what deserves a second life.
+    </p>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 pb-16">
+
+    <!-- ===== Error banner container (7.2 / 7.3 fill this) ===== -->
+    <div id="error-banner" class="hidden mb-4 rounded-md border border-red-700 bg-red-950/70 text-red-200 px-4 py-3 flex items-start justify-between gap-4" role="alert">
+      <span id="error-banner-text"></span>
+      <button id="error-banner-dismiss" type="button" class="text-red-300 hover:text-white" aria-label="Dismiss error">&times;</button>
+    </div>
+
+    <!-- ===== Editor section ===== -->
+    <section aria-labelledby="editor-heading" class="rounded-lg border border-grave-600 bg-grave-800/80 p-4 sm:p-5 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <h2 id="editor-heading" class="font-serif text-xl text-ghost-300">&#9904; The Séance Chamber</h2>
+
+        <!-- File upload -->
+        <div class="flex items-center gap-2">
+          <input id="file-input" type="file" accept=".py" class="hidden-input" aria-label="Upload a Python file">
+          <label for="file-input" id="file-upload-label"
+                 class="cursor-pointer rounded border border-grave-600 bg-grave-700 hover:bg-grave-600 px-3 py-1.5 text-sm text-ghost-300 transition">
+            &#128193; Upload .py
+          </label>
+          <span id="file-name" class="text-xs text-ghost-400"></span>
+        </div>
+      </div>
+
+      <!-- Sample presets bar -->
+      <div id="preset-bar" class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="text-xs uppercase tracking-widest text-ghost-400 mr-1">Haunted samples:</span>
+        <button id="preset-manor" type="button" data-preset="manor"
+                class="preset-btn rounded-full border border-ember-600 text-ember-400 hover:bg-ember-600 hover:text-grave-900 px-3 py-1 text-sm transition">
+          &#127962; Dead Function Manor
+        </button>
+        <button id="preset-imports" type="button" data-preset="imports"
+                class="preset-btn rounded-full border border-slime-500 text-slime-400 hover:bg-slime-500 hover:text-grave-900 px-3 py-1 text-sm transition">
+          &#9904; Import Graveyard
+        </button>
+      </div>
+
+      <textarea id="code-editor" class="editor w-full h-72 rounded-md border border-grave-600 bg-grave-900 text-slime-400 p-3 text-sm leading-relaxed font-mono resize-y placeholder-ghost-400/50"
+                spellcheck="false" autocomplete="off" autocapitalize="off"
+                placeholder="# Paste Python code here, upload a .py file, or pick a haunted sample above..."></textarea>
+
+      <div class="mt-3 flex flex-wrap items-center gap-3">
+        <!-- Analyze button placeholder: wired up in task 7.2 -->
+        <button id="analyze-btn" type="button"
+                class="rounded-md bg-ember-500 hover:bg-ember-400 text-grave-900 font-bold px-5 py-2 transition">
+          &#128367; Raise the Dead
+        </button>
+        <!-- Loading indicator placeholder: toggled in 7.2 / 7.3 -->
+        <div id="loading-indicator" class="hidden items-center gap-2 text-ember-400" role="status" aria-live="polite">
+          <svg class="animate-spin h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" class="opacity-25"></circle>
+            <path d="M4 12a8 8 0 018-8" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path>
+          </svg>
+          <span id="loading-text">Summoning spirits...</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Graveyard section (7.2 builds tombstone cards into #graveyard-grid) ===== -->
+    <section id="graveyard-section" aria-labelledby="graveyard-heading" class="mt-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <h2 id="graveyard-heading" class="font-serif text-xl text-ghost-300">&#9873; The Graveyard</h2>
+        <div id="graveyard-summary" class="text-sm text-ghost-400"></div>
+        <!-- Action bar placeholder for "Bury Selected" (7.3) -->
+        <div id="action-bar" class="flex items-center gap-2"></div>
+      </div>
+      <div id="graveyard-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-end">
+        <p id="graveyard-empty" class="col-span-full text-center font-serif italic text-ghost-400 py-10">
+          The graveyard is quiet... load some code and raise the dead.
+        </p>
+      </div>
+      <div class="ground-line mt-2 rounded" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <!-- ===== Detail modal container (7.3 populates) ===== -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div id="detail-panel" class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-lg border border-grave-600 bg-grave-800 p-5 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <h3 id="detail-title" class="font-serif text-xl text-ember-400"></h3>
+        <button id="detail-close" type="button" class="text-ghost-400 hover:text-white text-2xl leading-none" aria-label="Close details">&times;</button>
+      </div>
+      <div id="detail-body" class="mt-3 text-sm"></div>
+    </div>
+  </div>
+
+  <footer class="text-center text-xs text-ghost-400 pb-6">
+    <div class="ground-line mb-3" aria-hidden="true"></div>
+    Rest in pieces &middot; Code Necromancer &middot; Kiroween 2026
+  </footer>
+
+  <script>
+    "use strict";
+
+    // ===== In-browser state (extended by tasks 7.2 / 7.3) =====
+    const state = {
+      currentCode: "",
+      issues: [],
+      selectedIds: new Set(),
+      resurrectionCache: new Map(),
+    };
+
+    // ===== Sample presets (built as line arrays to stay valid Python) =====
+    const PRESETS = {
+      manor: [
+        "import json",
+        "",
+        "",
+        "def summon_spirit(name):",
+        "    return 'Spirit of ' + name",
+        "",
+        "",
+        "def forgotten_ritual():",
+        "    print('Nobody ever calls me')",
+        "",
+        "",
+        "def abandoned_crypt(depth):",
+        "    for level in range(depth):",
+        "        print('Descending to level', level)",
+        "",
+        "",
+        "def main():",
+        "    print(summon_spirit('the Manor'))",
+        "    return 0",
+        "    print('This line will never run')",
+        "    print('Neither will this one')",
+        "",
+        "",
+        "main()",
+        "",
+      ].join("\n"),
+
+      imports: [
+        "import os",
+        "import sys",
+        "import re",
+        "import random",
+        "from collections import OrderedDict",
+        "from flask import Flask",
+        "",
+        "app = Flask(__name__)",
+        "",
+        "",
+        "@app.route('/')",
+        "def index():",
+        "    return greet('visitor')",
+        "",
+        "",
+        "def greet(name):",
+        "    message = 'Welcome, ' + name",
+        "    return message",
+        "    print('Logging the greeting')",
+        "    message = message.upper()",
+        "",
+      ].join("\n"),
+    };
+
+    // ===== DOM references =====
+    const $ = (id) => document.getElementById(id);
+    const editor = $("code-editor");
+
+    // ===== Error banner helpers (reused by 7.2 / 7.3) =====
+    function showError(message) {
+      $("error-banner-text").textContent = message;
+      $("error-banner").classList.remove("hidden");
+    }
+    function hideError() {
+      $("error-banner").classList.add("hidden");
+      $("error-banner-text").textContent = "";
+    }
+    $("error-banner-dismiss").addEventListener("click", hideError);
+
+    // ===== Loading indicator =====
+    function setLoading(isLoading, text) {
+      const el = $("loading-indicator");
+      if (text) $("loading-text").textContent = text;
+      el.classList.toggle("hidden", !isLoading);
+      el.classList.toggle("flex", isLoading);
+      $("analyze-btn").disabled = isLoading;
+      $("analyze-btn").classList.toggle("opacity-50", isLoading);
+      $("analyze-btn").classList.toggle("cursor-not-allowed", isLoading);
+    }
+
+    // ===== Graveyard rendering =====
+    const TYPE_META = {
+      unused_function: { label: "Unused Function", cls: "bg-ember-600/30 text-ember-400 border-ember-600" },
+      unused_import: { label: "Unused Import", cls: "bg-slime-500/20 text-slime-400 border-slime-500" },
+      unreachable_code: { label: "Unreachable Code", cls: "bg-purple-900/40 text-purple-300 border-purple-500" },
+    };
+    const TOMBSTONE_BASE_HEIGHT = 120; // px for a 1-line issue
+    const TOMBSTONE_PER_LINE = 12;     // px added per additional line
+    const TOMBSTONE_MAX_HEIGHT = 420;  // cap
+
+    function tombstoneHeight(lineCount) {
+      const n = Math.max(1, Number(lineCount) || 1);
+      return Math.min(TOMBSTONE_MAX_HEIGHT, TOMBSTONE_BASE_HEIGHT + (n - 1) * TOMBSTONE_PER_LINE);
+    }
+
+    function createTombstone(issue) {
+      const card = document.createElement("div");
+      card.className = "tombstone relative flex flex-col justify-between gap-2 border border-grave-600 " +
+        "bg-gradient-to-b from-grave-600 to-grave-700 px-4 pt-6 pb-4 shadow-lg " +
+        "hover:border-ember-500 transition";
+      card.style.borderRadius = "9999px 9999px 6px 6px / 64px 64px 6px 6px";
+      card.style.minHeight = tombstoneHeight(issue.line_count) + "px";
+      card.dataset.issueId = issue.id;
+
+      const meta = TYPE_META[issue.type] || { label: String(issue.type), cls: "bg-grave-700 text-ghost-300 border-grave-600" };
+
+      const header = document.createElement("div");
+      header.className = "text-center";
+
+      const badge = document.createElement("span");
+      badge.className = "type-badge inline-block rounded-full border px-2 py-0.5 text-xs " + meta.cls;
+      badge.textContent = meta.label;
+
+      const name = document.createElement("div");
+      name.className = "tombstone-name mt-2 font-serif text-lg text-ghost-300 break-all";
+      name.textContent = issue.name;
+
+      header.appendChild(badge);
+      header.appendChild(name);
+
+      const footer = document.createElement("div");
+      footer.className = "tombstone-lines text-center text-xs text-ghost-400";
+      const start = issue.start_line, end = issue.end_line;
+      footer.textContent = (start === end ? "Line " + start : "Lines " + start + "\u2013" + end) +
+        " \u00b7 " + issue.line_count + (issue.line_count === 1 ? " line" : " lines");
+
+      // Bury checkbox (clicks must not open the detail modal)
+      const toggle = document.createElement("label");
+      toggle.className = "bury-toggle absolute top-3 left-4 flex items-center gap-1 text-xs text-ghost-400 cursor-pointer";
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.className = "bury-checkbox accent-orange-500";
+      cb.checked = state.selectedIds.has(issue.id);
+      cb.setAttribute("aria-label", "Select " + issue.name + " for burial");
+      const cbText = document.createElement("span");
+      cbText.textContent = "Bury";
+      toggle.appendChild(cb);
+      toggle.appendChild(cbText);
+      toggle.addEventListener("click", (e) => e.stopPropagation());
+      cb.addEventListener("change", () => {
+        if (cb.checked) state.selectedIds.add(issue.id);
+        else state.selectedIds.delete(issue.id);
+        renderActionBar();
+      });
+
+      card.appendChild(toggle);
+      card.appendChild(header);
+      card.appendChild(footer);
+
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.classList.add("cursor-pointer");
+      card.addEventListener("click", () => openDetail(issue));
+      card.addEventListener("keydown", (e) => {
+        if (e.target === card && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          openDetail(issue);
+        }
+      });
+      return card;
+    }
+
+    // ===== Action bar: "Bury Selected" =====
+    function renderActionBar() {
+      const bar = $("action-bar");
+      bar.replaceChildren();
+      if (state.issues.length === 0) return;
+      const n = state.selectedIds.size;
+      const btn = document.createElement("button");
+      btn.id = "bury-selected-btn";
+      btn.type = "button";
+      btn.className = "rounded-md bg-grave-600 hover:bg-ember-600 text-ghost-300 hover:text-grave-900 " +
+        "font-bold px-4 py-1.5 text-sm transition disabled:opacity-50 disabled:cursor-not-allowed";
+      btn.textContent = "\u26B0 Bury Selected (" + n + ")";
+      btn.disabled = n === 0;
+      btn.addEventListener("click", () => bury(Array.from(state.selectedIds)));
+      bar.appendChild(btn);
+    }
+
+    async function bury(ids) {
+      if (!ids.length) return;
+      hideError();
+      setLoading(true, "Burying the dead...");
+      try {
+        const resp = await fetch("/api/bury", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code: state.currentCode, issue_ids: ids }),
+        });
+        let data = null;
+        try { data = await resp.json(); } catch (_) { /* non-JSON body */ }
+        if (!resp.ok) {
+          showError((data && data.error) || "Burial failed (HTTP " + resp.status + ").");
+          return;
+        }
+        if (!data || typeof data.cleaned_code !== "string") {
+          showError("Burial failed: unexpected server response.");
+          return;
+        }
+        downloadPython(data.cleaned_code, "buried.py");
+      } catch (err) {
+        showError("Could not reach the server: " + err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function downloadPython(text, filename) {
+      const blob = new Blob([text], { type: "text/x-python;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 0);
+    }
+
+    // ===== Detail modal =====
+    let openIssue = null;
+
+    function addCodeBlock(parent, label, text) {
+      const h = document.createElement("div");
+      h.className = "mt-3 mb-1 text-xs uppercase tracking-widest text-ghost-400";
+      h.textContent = label;
+      const pre = document.createElement("pre");
+      pre.className = "overflow-x-auto rounded border border-grave-600 bg-grave-900 p-3 text-xs text-slime-400 whitespace-pre";
+      const code = document.createElement("code");
+      code.textContent = text;
+      pre.appendChild(code);
+      parent.appendChild(h);
+      parent.appendChild(pre);
+    }
+
+    function renderResurrection(container, result) {
+      container.replaceChildren();
+      const h = document.createElement("div");
+      h.className = "mt-3 mb-1 text-xs uppercase tracking-widest text-ghost-400";
+      h.textContent = "Explanation";
+      const p = document.createElement("p");
+      p.className = "text-ghost-300 whitespace-pre-wrap";
+      p.textContent = result.explanation;
+      container.appendChild(h);
+      container.appendChild(p);
+      addCodeBlock(container, "Refactored code", result.refactored_code);
+    }
+
+    function openDetail(issue) {
+      openIssue = issue;
+      $("detail-title").textContent = issue.name;
+      const body = $("detail-body");
+      body.replaceChildren();
+
+      const meta = TYPE_META[issue.type];
+      const info = document.createElement("dl");
+      info.className = "grid grid-cols-[auto_1fr] gap-x-3 gap-y-1";
+      [
+        ["Type", meta ? meta.label : String(issue.type)],
+        ["Name", issue.name],
+        ["Start line", issue.start_line],
+        ["End line", issue.end_line],
+      ].forEach(([k, v]) => {
+        const dt = document.createElement("dt");
+        dt.className = "text-ghost-400";
+        dt.textContent = k;
+        const dd = document.createElement("dd");
+        dd.className = "text-ghost-300 break-all";
+        dd.textContent = String(v);
+        info.appendChild(dt);
+        info.appendChild(dd);
+      });
+      body.appendChild(info);
+      addCodeBlock(body, "Snippet", issue.snippet);
+
+      const actions = document.createElement("div");
+      actions.className = "mt-4 flex flex-wrap gap-2";
+      const resBtn = document.createElement("button");
+      resBtn.id = "resurrect-btn";
+      resBtn.type = "button";
+      resBtn.className = "rounded-md bg-ember-500 hover:bg-ember-400 text-grave-900 font-bold px-4 py-1.5 text-sm transition disabled:opacity-50";
+      resBtn.textContent = "\u2728 Resurrect";
+      const buryBtn = document.createElement("button");
+      buryBtn.id = "bury-forever-btn";
+      buryBtn.type = "button";
+      buryBtn.className = "rounded-md border border-grave-600 bg-grave-700 hover:bg-grave-600 text-ghost-300 px-4 py-1.5 text-sm transition";
+      buryBtn.textContent = "\u26B0 Bury Forever";
+      actions.appendChild(resBtn);
+      actions.appendChild(buryBtn);
+      body.appendChild(actions);
+
+      const result = document.createElement("div");
+      result.id = "resurrection-result";
+      body.appendChild(result);
+
+      const cached = state.resurrectionCache.get(resurrectKey(issue));
+      if (cached) renderResurrection(result, cached);
+
+      resBtn.addEventListener("click", () => resurrect(issue, resBtn, result));
+      buryBtn.addEventListener("click", () => bury([issue.id]));
+
+      const modal = $("detail-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      $("detail-close").focus();
+    }
+
+    function closeDetail() {
+      openIssue = null;
+      const modal = $("detail-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+    $("detail-close").addEventListener("click", closeDetail);
+    $("detail-modal").addEventListener("click", (e) => {
+      if (e.target === $("detail-modal")) closeDetail();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && openIssue) closeDetail();
+    });
+
+    function resurrectKey(issue) {
+      return issue.type + "\u0000" + issue.snippet;
+    }
+
+    async function resurrect(issue, btn, container) {
+      const key = resurrectKey(issue);
+      const cached = state.resurrectionCache.get(key);
+      if (cached) { renderResurrection(container, cached); return; }
+      hideError();
+      btn.disabled = true;
+      setLoading(true, "Resurrecting...");
+      try {
+        const resp = await fetch("/api/resurrect", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ snippet: issue.snippet, type: issue.type }),
+        });
+        let data = null;
+        try { data = await resp.json(); } catch (_) { /* non-JSON body */ }
+        if (!resp.ok) {
+          showError((data && data.error) || "Resurrection failed (HTTP " + resp.status + ").");
+          return;
+        }
+        if (!data || typeof data.explanation !== "string" || typeof data.refactored_code !== "string") {
+          showError("Resurrection failed: unexpected server response.");
+          return;
+        }
+        const result = { explanation: data.explanation, refactored_code: data.refactored_code };
+        state.resurrectionCache.set(key, result);
+        if (openIssue === issue && container.isConnected) renderResurrection(container, result);
+      } catch (err) {
+        showError("Could not reach the server: " + err.message);
+      } finally {
+        setLoading(false);
+        btn.disabled = false;
+      }
+    }
+
+    function renderGraveyard() {
+      const grid = $("graveyard-grid");
+      grid.replaceChildren();
+      if (state.issues.length === 0) {
+        const p = document.createElement("p");
+        p.id = "graveyard-empty";
+        p.className = "col-span-full text-center font-serif italic text-ghost-400 py-10";
+        p.textContent = "No dead code found. The graveyard is empty... for now.";
+        grid.appendChild(p);
+        return;
+      }
+      state.issues.forEach((issue) => grid.appendChild(createTombstone(issue)));
+    }
+
+    function renderSummary(summary) {
+      const el = $("graveyard-summary");
+      if (!summary) { el.textContent = ""; return; }
+      el.textContent = summary.total_issues + " issue(s) \u00b7 " + summary.total_dead_lines + " dead line(s)";
+    }
+
+    // ===== Analyze flow =====
+    async function analyze() {
+      const code = editor.value;
+      hideError();
+      setLoading(true, "Summoning spirits...");
+      try {
+        const resp = await fetch("/api/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code }),
+        });
+        let data = null;
+        try { data = await resp.json(); } catch (_) { /* non-JSON body */ }
+        if (!resp.ok) {
+          showError((data && data.error) || "Analysis failed (HTTP " + resp.status + ").");
+          return;
+        }
+        state.currentCode = code;
+        state.issues = Array.isArray(data.issues) ? data.issues : [];
+        state.selectedIds.clear();
+        closeDetail();
+        renderGraveyard();
+        renderActionBar();
+        renderSummary(data.summary);
+      } catch (err) {
+        showError("Could not reach the server: " + err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+    $("analyze-btn").addEventListener("click", analyze);
+
+    // ===== Preset buttons =====
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const code = PRESETS[btn.dataset.preset];
+        if (code === undefined) return;
+        editor.value = code;
+        $("file-name").textContent = "";
+        hideError();
+      });
+    });
+
+    // ===== File upload: read locally, no page reload =====
+    $("file-input").addEventListener("change", (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        editor.value = String(reader.result);
+        $("file-name").textContent = file.name;
+        hideError();
+      };
+      reader.onerror = () => showError("Could not read the file: " + file.name);
+      reader.readAsText(file);
+      event.target.value = ""; // allow re-uploading the same file
+    });
+  </script>
+</body>
+</html>

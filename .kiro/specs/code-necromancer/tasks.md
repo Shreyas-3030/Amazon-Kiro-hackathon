@@ -112,29 +112,29 @@ Implement a Python Flask application that performs static dead-code analysis on 
     - Call `resurrection.resurrect(snippet, issue_type)` and return the result as JSON 200.
     - _Requirements: 3.1, 3.5_
 
-- [ ] 7. Frontend — `templates/index.html`
-  - [ ] 7.1 Build the static shell: header, code editor, and preset bar
+- [x] 7. Frontend — `templates/index.html`
+  - [x] 7.1 Build the static shell: header, code editor, and preset bar
     - Create `templates/index.html` with Tailwind CSS loaded from CDN (no build step).
     - Apply a dark Halloween theme: dark background, graveyard-appropriate typography (`font-mono` / serif headings), tombstone-shaped decorative elements.
     - Add a `<textarea>` code editor and a file-upload `<input type="file" accept=".py">` that reads the file and populates the textarea without a page reload.
     - Add at least two Sample Preset buttons (labels: "Dead Function Manor" and "Import Graveyard") that set the textarea to the corresponding built-in Python snippets.
     - _Requirements: 4.1, 4.3, 4.7, 4.8_
 
-  - [ ] 7.2 Implement the Analyze flow and Graveyard grid
+  - [x] 7.2 Implement the Analyze flow and Graveyard grid
     - Add an "Analyze" button that POSTs to `/api/analyze` and shows a loading indicator while awaiting the response.
     - On success, dynamically build the Graveyard grid: one tombstone `<div>` card per Issue, with `min-height` proportional to `line_count` (capped at a reasonable maximum).
     - Each tombstone displays the Issue `name`, `type` badge, and line range.
     - On API error, display the `error` message in a dismissible banner.
     - _Requirements: 4.2, 4.3, 4.9, 4.10_
 
-  - [ ] 7.3 Implement tombstone click-to-inspect, Resurrect action, and Bury Forever action
+  - [x] 7.3 Implement tombstone click-to-inspect, Resurrect action, and Bury Forever action
     - Clicking a tombstone opens a detail panel/modal showing `snippet`, `type`, `name`, `start_line`, and `end_line`.
     - The detail panel has a "Resurrect" button that POSTs to `/api/resurrect` with the issue's `snippet` and `type`, shows a loading indicator, then displays `explanation` and `refactored_code` in the panel. Cache results in `resurrectionCache` to avoid redundant calls.
     - Add a checkbox (or "Bury" toggle) per tombstone; a "Bury Selected" action bar POSTs to `/api/bury` with `currentCode` and all checked `issue_ids`, then triggers a `<a download>` browser download of the returned `cleaned_code` as a `.py` file.
     - Maintain in-browser state: `currentCode`, `issues`, `selectedIds`, `resurrectionCache`.
     - _Requirements: 4.4, 4.5, 4.6, 4.9, 4.10, 2.6_
 
-- [ ] 8. Integration tests (`tests/test_integration.py`)
+- [x] 8. Integration tests (`tests/test_integration.py`)
   - [ ]* 8.1 Write integration tests via Flask test client
     - Verify HTTP 400 for missing `code` on `POST /api/analyze`.
     - Verify HTTP 422 for syntactically invalid Python on `POST /api/analyze`.
@@ -143,7 +143,7 @@ Implement a Python Flask application that performs static dead-code analysis on 
     - Verify full analyze → bury round trip on each Sample Preset: output is valid Python with fewer lines than input.
     - _Requirements: 1.7, 1.8, 2.5, 3.5_
 
-- [ ] 9. Final checkpoint — full test suite passes
+- [x] 9. Final checkpoint — full test suite passes
   - Ensure all tests pass (`pytest tests/`), ask the user if questions arise.
 
 ## Notes

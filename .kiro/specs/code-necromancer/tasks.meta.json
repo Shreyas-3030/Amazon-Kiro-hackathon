@@ -160,6 +160,73 @@
         "chatSessionId": "sess_bc90e762-f511-438d-83dd-4f853bac4e29",
         "timestamp": 1795880641873
       }
+    ],
+    "7.1 Build the static shell: header, code editor, and preset bar": [
+      {
+        "executionId": "83983b54-16ba-47b1-a397-2f8fcfdf926b",
+        "chatSessionId": "sess_72b7c1c0-d10a-45b7-a755-ca4731fee4af",
+        "timestamp": 1796041346254
+      },
+      {
+        "executionId": "83983b54-16ba-47b1-a397-2f8fcfdf926b",
+        "chatSessionId": "sess_72b7c1c0-d10a-45b7-a755-ca4731fee4af",
+        "timestamp": 1796041404097
+      }
+    ],
+    "7.2 Implement the Analyze flow and Graveyard grid": [
+      {
+        "executionId": "83983b54-16ba-47b1-a397-2f8fcfdf926b",
+        "chatSessionId": "sess_72b7c1c0-d10a-45b7-a755-ca4731fee4af",
+        "timestamp": 1796041404488
+      },
+      {
+        "executionId": "83983b54-16ba-47b1-a397-2f8fcfdf926b",
+        "chatSessionId": "sess_72b7c1c0-d10a-45b7-a755-ca4731fee4af",
+        "timestamp": 1796041439746
+      }
+    ],
+    "7.3 Implement tombstone click-to-inspect, Resurrect action, and Bury Forever action": [
+      {
+        "executionId": "83983b54-16ba-47b1-a397-2f8fcfdf926b",
+        "chatSessionId": "sess_72b7c1c0-d10a-45b7-a755-ca4731fee4af",
+        "timestamp": 1796041438843
+      },
+      {
+        "executionId": "83983b54-16ba-47b1-a397-2f8fcfdf926b",
+        "chatSessionId": "sess_72b7c1c0-d10a-45b7-a755-ca4731fee4af",
+        "timestamp": 1796041521939
+      }
+    ],
+    "7. Frontend — `templates/index.html`": [
+      {
+        "executionId": "83983b54-16ba-47b1-a397-2f8fcfdf926b",
+        "chatSessionId": "sess_72b7c1c0-d10a-45b7-a755-ca4731fee4af",
+        "timestamp": 1796041521975
+      }
+    ],
+    "8. Integration tests (`tests/test_integration.py`)": [
+      {
+        "executionId": "a9509748-07aa-4175-ad18-9750e7bbc2c9",
+        "chatSessionId": "sess_2c57b18b-395b-4bad-9c0c-fa3a1c02e252",
+        "timestamp": 1796041644832
+      },
+      {
+        "executionId": "a9509748-07aa-4175-ad18-9750e7bbc2c9",
+        "chatSessionId": "sess_2c57b18b-395b-4bad-9c0c-fa3a1c02e252",
+        "timestamp": 1796041690669
+      }
+    ],
+    "9. Final checkpoint — full test suite passes": [
+      {
+        "executionId": "ecb0308f-fe1e-4ba6-9734-9dca52285910",
+        "chatSessionId": "sess_e0cb73c5-548f-48e0-8a2e-7bae205f6eb3",
+        "timestamp": 1796041717574
+      },
+      {
+        "executionId": "ecb0308f-fe1e-4ba6-9734-9dca52285910",
+        "chatSessionId": "sess_e0cb73c5-548f-48e0-8a2e-7bae205f6eb3",
+        "timestamp": 1796041739874
+      }
     ]
   }
 }
